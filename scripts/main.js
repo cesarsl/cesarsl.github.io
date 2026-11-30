@@ -1,5 +1,11 @@
 (() => {
-    const STORAGE_KEY = 'cesarsl-lang';
+    const LANG_STORAGE_KEY = 'cesarsl-lang';
+    const THEME_STORAGE_KEY = 'cesarsl-theme';
+
+    const THEME_COLORS = {
+        dark: '#222222',
+        light: '#f3f4f5',
+    };
 
     const translations = {
         'pt-BR': {
@@ -8,6 +14,8 @@
                 'Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.',
             skipLink: 'Ir para o conteúdo principal',
             langGroup: 'Selecionar idioma',
+            themeToLight: 'Alternar para tema claro',
+            themeToDark: 'Alternar para tema escuro',
             contactNav: 'Canais de contato',
             bio: 'Unindo <span class="bio-accent">engenharia full stack</span> e <span class="bio-accent">UX design</span> para criar produtos digitais rápidos, claros e bem resolvidos.',
             emailAria: 'Enviar e-mail para cesarsl@duck.com',
@@ -24,6 +32,8 @@
                 'Hi there! I am César Souza Liedke, a Full Stack Developer and UX Designer. Get in touch through the channels listed here.',
             skipLink: 'Skip to main content',
             langGroup: 'Select language',
+            themeToLight: 'Switch to light theme',
+            themeToDark: 'Switch to dark theme',
             contactNav: 'Contact channels',
             bio: 'Bridging <span class="bio-accent">full stack engineering</span> and <span class="bio-accent">UX design</span> to craft fast, clear, and thoughtful digital products.',
             emailAria: 'Send an email to cesarsl@duck.com',
@@ -37,16 +47,29 @@
     };
 
     let currentLang = 'pt-BR';
+    let currentTheme = 'dark';
     let copyResetTimer = null;
 
-    function detectInitialLanguage() {
+    function getSavedStorage(key) {
         try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved && translations[saved]) {
-                return saved;
-            }
+            return localStorage.getItem(key);
+        } catch {
+            return null;
+        }
+    }
+
+    function setSavedStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
         } catch {
             // Ignore storage access errors in restricted environments
+        }
+    }
+
+    function detectInitialLanguage() {
+        const saved = getSavedStorage(LANG_STORAGE_KEY);
+        if (saved && translations[saved]) {
+            return saved;
         }
 
         const browserLangs = navigator.languages && navigator.languages.length
@@ -60,6 +83,52 @@
         }
 
         return 'en';
+    }
+
+    function detectInitialTheme() {
+        const saved = getSavedStorage(THEME_STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') {
+            return saved;
+        }
+
+        const attr = document.documentElement.dataset.theme;
+        if (attr === 'light' || attr === 'dark') {
+            return attr;
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            return 'light';
+        }
+
+        return 'dark';
+    }
+
+    function updateThemeToggleLabel() {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (!themeBtn) return;
+
+        const dict = translations[currentLang];
+        const label = currentTheme === 'dark' ? dict.themeToLight : dict.themeToDark;
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.setAttribute('title', label);
+    }
+
+    function applyTheme(theme, persist = false) {
+        if (theme !== 'light' && theme !== 'dark') return;
+
+        currentTheme = theme;
+        document.documentElement.dataset.theme = theme;
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', THEME_COLORS[theme]);
+        }
+
+        updateThemeToggleLabel();
+
+        if (persist) {
+            setSavedStorage(THEME_STORAGE_KEY, theme);
+        }
     }
 
     function applyLanguage(lang, persist = false) {
@@ -103,6 +172,8 @@
             btn.setAttribute('aria-pressed', String(isActive));
         });
 
+        updateThemeToggleLabel();
+
         // Keep copy button label consistent if currently in copied state
         const copyBtn = document.getElementById('copy-email');
         if (copyBtn && copyBtn.classList.contains('is-copied')) {
@@ -111,11 +182,7 @@
         }
 
         if (persist) {
-            try {
-                localStorage.setItem(STORAGE_KEY, lang);
-            } catch {
-                // Ignore storage errors
-            }
+            setSavedStorage(LANG_STORAGE_KEY, lang);
         }
     }
 
@@ -179,6 +246,29 @@
         });
     }
 
+    function setupThemeToggle() {
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+            });
+        }
+
+        if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-color-scheme: light)');
+            const onChange = (event) => {
+                if (!getSavedStorage(THEME_STORAGE_KEY)) {
+                    applyTheme(event.matches ? 'light' : 'dark', false);
+                }
+            };
+            if (mq.addEventListener) {
+                mq.addEventListener('change', onChange);
+            } else if (mq.addListener) {
+                mq.addListener(onChange);
+            }
+        }
+    }
+
     function setupFooterYear() {
         const yearEl = document.getElementById('year');
         if (yearEl) {
@@ -190,7 +280,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        applyTheme(detectInitialTheme(), false);
         applyLanguage(detectInitialLanguage(), false);
+        setupThemeToggle();
         setupLanguageButtons();
         setupCopyButton();
         setupFooterYear();

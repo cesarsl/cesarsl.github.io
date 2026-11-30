@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#222222">
     <title>César Souza Liedke | Full Stack Developer &amp; UX Designer</title>
     <meta name="description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.">
@@ -28,11 +28,25 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
+    <!-- Prevent flash of wrong theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('cesarsl-theme');
+                var theme = saved === 'light' || saved === 'dark'
+                    ? saved
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                document.documentElement.dataset.theme = theme;
+                var tc = document.querySelector('meta[name="theme-color"]');
+                if (tc) tc.setAttribute('content', theme === 'light' ? '#f3f4f5' : '#222222');
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-    <link rel="preload" as="image" fetchpriority="high" href="images/logo.svg">
     <link rel="stylesheet" href="styles/main.css">
     <script src="scripts/main.js" defer></script>
 </head>
@@ -43,9 +57,34 @@
         <header class="top-bar">
             <span class="domain-label" aria-hidden="true">cesarsl.com.br</span>
 
-            <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="langGroup">
-                <button type="button" class="lang-btn is-active" data-lang="pt-BR" aria-pressed="true">PT</button>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <div class="top-controls">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-btn"
+                    aria-label="Alternar para tema claro"
+                    title="Alternar para tema claro"
+                >
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="langGroup">
+                    <button type="button" class="lang-btn is-active" data-lang="pt-BR" aria-pressed="true">PT</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
             </div>
         </header>
 
@@ -55,9 +94,17 @@
 
                 <div class="logo-wrapper reveal reveal-1">
                     <img
-                        class="logo"
+                        class="logo logo-dark"
                         src="images/logo.svg"
-                        alt="César Souza Liedke | Full Stack Developer &amp; UX Designer"
+                        alt="César Souza Liedke | Full Stack Developer & UX Designer"
+                        width="680"
+                        height="156"
+                        fetchpriority="high"
+                    >
+                    <img
+                        class="logo logo-light"
+                        src="images/logo-light.svg"
+                        alt="César Souza Liedke | Full Stack Developer & UX Designer"
                         width="680"
                         height="156"
                         fetchpriority="high"
