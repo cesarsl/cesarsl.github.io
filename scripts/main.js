@@ -29,7 +29,7 @@
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             description:
-                'Hi there! I am César Souza Liedke, a Full Stack Developer and UX Designer. Get in touch through the channels listed here.',
+                'Bridging full stack engineering and UX design to craft fast, clear, and thoughtful digital products. Get in touch via email, GitHub, or LinkedIn.',
             skipLink: 'Skip to main content',
             langGroup: 'Select language',
             themeToLight: 'Switch to light theme',
