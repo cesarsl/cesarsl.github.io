@@ -1,55 +1,149 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>César Souza Liedke | Full Stack Developer & UX Designer</title>
-    <meta name="description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como designer e desenvolvedor de software. Para falar comigo, é só entrar em contato através dos canais listados aqui no site.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#222222">
+    <title>César Souza Liedke | Full Stack Developer &amp; UX Designer</title>
+    <meta name="description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.">
     <meta name="author" content="César Souza Liedke">
-    
+    <link rel="canonical" href="https://cesarsl.com.br/">
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="César Souza Liedke | Full Stack Developer & UX Designer">
-    <meta property="og:url" content="https://cesarsl.com.br">
+    <meta property="og:title" content="César Souza Liedke | Full Stack Developer &amp; UX Designer">
+    <meta property="og:url" content="https://cesarsl.com.br/">
     <meta property="og:image" content="https://cesarsl.com.br/images/social/banner.png">
-    <meta property="og:description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como designer e desenvolvedor de software. Para falar comigo, é só entrar em contato através dos canais listados aqui no site.">
-    
-    <!-- Twitter Card Summary Large Image -->
+    <meta property="og:description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.">
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="César Souza Liedke | Full Stack Developer & UX Designer">
+    <meta name="twitter:title" content="César Souza Liedke | Full Stack Developer &amp; UX Designer">
     <meta name="twitter:site" content="@cesarsl">
-    <meta name="twitter:description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como designer e desenvolvedor de software. Para falar comigo, é só entrar em contato através dos canais listados aqui no site.">
+    <meta name="twitter:description" content="Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.">
     <meta name="twitter:image" content="https://cesarsl.com.br/images/social/banner.png">
-    <meta name="twitter:image:alt" content="César Souza Liedke | Full Stack Developer & UX Designer">
-    
+    <meta name="twitter:image:alt" content="César Souza Liedke | Full Stack Developer &amp; UX Designer">
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-    <!-- Preload CSS and Fonts -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap&subset=latin" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="styles/main.css" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="image" fetchpriority="high" href="images/bg.svg" />
-
-    <!-- Noscript CSS and Fonts -->
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap&subset=latin" />
-        <link rel="stylesheet" href="styles/main.css" />
-    </noscript>
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <link rel="preload" as="image" fetchpriority="high" href="images/logo.svg">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/main.js" defer></script>
 </head>
-<body class="main-wrapper">
-    <a href="#home" class="skip-link">Ir para o topo</a>
-    <div id="home" class="home-page">
-        <div class="logo-wrapper">
-            <img class="logo" src="images/logo.svg" alt="César Souza Liedke | Full Stack Developer & UX Designer" width="680px" height="156.32px" />    
-        </div>
-        <div class="social-wrapper">
-            <a href="https://github.com/cesarsl" class="social-link" target="_blank" rel="noopener">
-                <img class="social-icon" src="images/social/logo-github.svg" alt="Meu perfil no GitHub" />
-            </a>
-            <a href="https://www.linkedin.com/in/cesarliedke/" class="social-link" target="_blank" rel="noopener">
-                <img class="social-icon" src="images/social/logo-linkedin.svg" alt="Meu perfil no LinkedIn" />
-            </a>
-        </div>
+<body>
+    <a href="#home" class="skip-link" data-i18n="skipLink">Ir para o conteúdo principal</a>
+
+    <div class="page-shell">
+        <header class="top-bar">
+            <span class="domain-label" aria-hidden="true">cesarsl.com.br</span>
+
+            <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="langGroup">
+                <button type="button" class="lang-btn is-active" data-lang="pt-BR" aria-pressed="true">PT</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </header>
+
+        <main id="home" class="card-stage">
+            <div class="card-content">
+                <h1 class="sr-only">César Souza Liedke — Full Stack Developer &amp; UX Designer</h1>
+
+                <div class="logo-wrapper reveal reveal-1">
+                    <img
+                        class="logo"
+                        src="images/logo.svg"
+                        alt="César Souza Liedke | Full Stack Developer &amp; UX Designer"
+                        width="680"
+                        height="156"
+                        fetchpriority="high"
+                    >
+                </div>
+
+                <p class="bio reveal reveal-2" data-i18n-html="bio">
+                    Unindo <span class="bio-accent">engenharia full stack</span> e <span class="bio-accent">UX design</span> para criar produtos digitais rápidos, claros e bem resolvidos.
+                </p>
+
+                <nav class="actions reveal reveal-3" aria-label="Canais de contato" data-i18n-aria="contactNav">
+                    <div class="email-pill">
+                        <a
+                            href="mailto:cesarsl@duck.com"
+                            class="email-mailto"
+                            aria-label="Enviar e-mail para cesarsl@duck.com"
+                            data-i18n-aria="emailAria"
+                        >
+                            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>cesarsl@duck.com</span>
+                        </a>
+                        <span class="pill-divider" aria-hidden="true"></span>
+                        <button
+                            type="button"
+                            id="copy-email"
+                            class="email-copy"
+                            data-email="cesarsl@duck.com"
+                            aria-label="Copiar endereço de e-mail"
+                            data-i18n-aria="copyAria"
+                        >
+                            <svg class="icon icon-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <svg class="icon icon-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span class="copy-label" data-i18n="copy">Copiar</span>
+                        </button>
+                    </div>
+
+                    <div class="social-row">
+                        <a
+                            href="https://github.com/cesarsl"
+                            class="social-pill"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub (abre em nova aba)"
+                            data-i18n-aria="githubAria"
+                        >
+                            <img class="social-icon" src="images/social/logo-github.svg" alt="" width="20" height="20" aria-hidden="true">
+                            <span>GitHub</span>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7"></path>
+                                <path d="M7 7h10v10"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/cesarliedke/"
+                            class="social-pill"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn (abre em nova aba)"
+                            data-i18n-aria="linkedinAria"
+                        >
+                            <img class="social-icon" src="images/social/logo-linkedin.svg" alt="" width="20" height="20" aria-hidden="true">
+                            <span>LinkedIn</span>
+                            <svg class="arrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7"></path>
+                                <path d="M7 7h10v10"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+                </nav>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <span>&copy; <span id="year">2026</span> César Souza Liedke</span>
+        </footer>
     </div>
 </body>
 </html>
