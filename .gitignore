@@ -88,3 +88,9 @@ sw.*
 
 # Vim swap files
 *.swp
+
+# Hugo build artifacts
+/public/
+/resources/
+.hugo_build.lock
+

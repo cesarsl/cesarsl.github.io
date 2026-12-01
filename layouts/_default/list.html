@@ -1,0 +1,43 @@
+{{ define "main" }}
+<section class="blog-container">
+    <a href="/blog/" class="back-link reveal reveal-1">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        <span data-i18n="backToBlog">Back to blog</span>
+    </a>
+
+    <header class="blog-header reveal reveal-1">
+        <h1 class="blog-title">{{ if eq .Kind "term" }}#{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    </header>
+
+    {{- if eq .Kind "taxonomy" }}
+    <div class="post-tags post-tags--page reveal reveal-2">
+        {{- range .Data.Terms.ByCount }}
+        <a href="{{ .Page.RelPermalink }}" class="tag-chip tag-chip--link">#{{ .Page.Title }} ({{ .Count }})</a>
+        {{- end }}
+    </div>
+    {{- else }}
+    <div class="post-list reveal reveal-2">
+        {{- range .Pages.ByDate.Reverse }}
+        {{- $postLang := lower (.Params.lang | default "en") -}}
+        {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
+        <article class="post-card">
+            <a href="{{ .RelPermalink }}" class="post-card-link">
+                <div class="post-meta">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    <span class="meta-dot" aria-hidden="true">&middot;</span>
+                    <span class="read-time">{{ .ReadingTime }} min</span>
+                    <span class="lang-badge">{{ upper $langCode }}</span>
+                </div>
+                <h2 class="post-card-title">{{ .Title }}</h2>
+                {{- with .Description | default .Summary }}
+                <p class="post-card-excerpt">{{ . | plainify | htmlUnescape }}</p>
+                {{- end }}
+            </a>
+        </article>
+        {{- end }}
+    </div>
+    {{- end }}
+</section>
+{{ end }}

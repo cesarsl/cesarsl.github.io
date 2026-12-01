@@ -1,0 +1,41 @@
+baseURL = "https://cesarsl.com.br/"
+locale = "en-US"
+title = "César Souza Liedke"
+enableRobotsTXT = true
+summaryLength = 35
+
+[params]
+  author = "César Souza Liedke"
+  role = "Full Stack Developer & UX Designer"
+  email = "cesarsl@duck.com"
+  github = "https://github.com/cesarsl"
+  linkedin = "https://www.linkedin.com/in/cesarliedke/"
+  twitter = "@cesarsl"
+  description = "Bridging full stack engineering and UX design to craft fast, clear, and thoughtful digital products. Get in touch via email, GitHub, or LinkedIn."
+  ogImage = "/images/social/banner.png?v=2"
+  ogImageWidth = 1024
+  ogImageHeight = 538
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = "github"
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    tabWidth = 4
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[permalinks]
+  blog = "/blog/:year/:month/:slugorcontentbasename/"

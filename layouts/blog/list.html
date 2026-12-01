@@ -1,0 +1,65 @@
+{{ define "main" }}
+<section class="blog-container">
+    <header class="blog-header reveal reveal-1">
+        <div class="blog-header-top">
+            <h1 class="blog-title">Blog</h1>
+            <a href="/blog/index.xml" class="rss-pill" aria-label="RSS feed" data-i18n-aria="rssAria">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                    <circle cx="5" cy="19" r="1"></circle>
+                </svg>
+                <span>RSS</span>
+            </a>
+        </div>
+        <p class="blog-subtitle" data-i18n="blogSubtitle">
+            Notes on full stack engineering, UX design, philosophy, and other fun things.
+        </p>
+
+        <div class="blog-filter-bar" role="group" aria-label="Filter posts by language" data-i18n-aria="blogFilterGroup">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-btn" data-filter="en" aria-pressed="false">EN</button>
+            <button type="button" class="filter-btn" data-filter="pt" aria-pressed="false">PT</button>
+        </div>
+    </header>
+
+    {{- $posts := .RegularPages.ByDate.Reverse -}}
+    {{- if $posts }}
+    <div class="post-list reveal reveal-2" id="post-list">
+        {{- range $posts }}
+        {{- $postLang := lower (.Params.lang | default "en") -}}
+        {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
+        <article class="post-card" data-post-lang="{{ $langCode }}">
+            <a href="{{ .RelPermalink }}" class="post-card-link">
+                <div class="post-meta">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    <span class="meta-dot" aria-hidden="true">&middot;</span>
+                    <span class="read-time">{{ .ReadingTime }} min</span>
+                    <span class="lang-badge">{{ upper $langCode }}</span>
+                </div>
+                <h2 class="post-card-title">{{ .Title }}</h2>
+                {{- with .Description | default .Summary }}
+                <p class="post-card-excerpt">{{ . | plainify | htmlUnescape }}</p>
+                {{- end }}
+                {{- with .Params.tags }}
+                <div class="post-tags" aria-label="Tags">
+                    {{- range . }}
+                    <span class="tag-chip">#{{ . }}</span>
+                    {{- end }}
+                </div>
+                {{- end }}
+            </a>
+        </article>
+        {{- end }}
+    </div>
+
+    <p class="empty-state" id="empty-filter-state" hidden data-i18n="noPostsInFilter">
+        No posts in this language yet.
+    </p>
+    {{- else }}
+    <p class="empty-state reveal reveal-2" data-i18n="noPostsYet">
+        No posts published yet. Check back soon!
+    </p>
+    {{- end }}
+</section>
+{{ end }}

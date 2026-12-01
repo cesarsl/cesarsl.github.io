@@ -1,0 +1,38 @@
+{{- $isBlog := or (eq .Section "blog") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+<header class="top-bar">
+    <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria="primaryNav">
+        <a href="/" class="domain-link{{ if .IsHome }} is-active{{ end }}">cesarsl.com.br</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="/blog/" class="nav-link{{ if $isBlog }} is-active{{ end }}">blog</a>
+    </nav>
+
+    <div class="top-controls">
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-btn"
+            aria-label="Switch to light theme"
+            title="Switch to light theme"
+        >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Select language" data-i18n-aria="langGroup">
+            <button type="button" class="lang-btn" data-lang="pt-BR" aria-pressed="false">PT</button>
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+    </div>
+</header>

@@ -11,8 +11,9 @@
         'pt-BR': {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             description:
-                'Opa, tudo certo? Me chamo César Souza Liedke e trabalho como desenvolvedor full stack e UX designer. Entre em contato pelos canais listados aqui.',
+                'Unindo engenharia full stack e UX design para criar produtos digitais rápidos, claros e bem resolvidos. Entre em contato por e-mail, GitHub ou LinkedIn.',
             skipLink: 'Ir para o conteúdo principal',
+            primaryNav: 'Navegação principal',
             langGroup: 'Selecionar idioma',
             themeToLight: 'Alternar para tema claro',
             themeToDark: 'Alternar para tema escuro',
@@ -25,12 +26,28 @@
             copiedAnnouncement: 'E-mail cesarsl@duck.com copiado para a área de transferência.',
             githubAria: 'GitHub (abre em nova aba)',
             linkedinAria: 'LinkedIn (abre em nova aba)',
+            blogSubtitle: 'Notas sobre engenharia full stack, UX design, filosofia e outras coisas legais.',
+            blogFilterGroup: 'Filtrar posts por idioma',
+            filterAll: 'Todos',
+            rssAria: 'Feed RSS do blog',
+            noPostsInFilter: 'Nenhum post neste idioma ainda.',
+            noPostsYet: 'Nenhum post publicado ainda. Volte em breve!',
+            backToBlog: 'Voltar para o blog',
+            olderPost: 'Anterior',
+            newerPost: 'Próximo',
+            copyCode: 'Copiar',
+            codeCopied: 'Copiado!',
+            notFoundTitle: 'Página não encontrada',
+            notFoundDesc: 'A página que você procura não existe ou foi movida.',
+            goHome: 'Voltar ao início',
+            goBlog: 'Ir para o blog',
         },
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             description:
                 'Bridging full stack engineering and UX design to craft fast, clear, and thoughtful digital products. Get in touch via email, GitHub, or LinkedIn.',
             skipLink: 'Skip to main content',
+            primaryNav: 'Primary navigation',
             langGroup: 'Select language',
             themeToLight: 'Switch to light theme',
             themeToDark: 'Switch to dark theme',
@@ -43,10 +60,25 @@
             copiedAnnouncement: 'Email address cesarsl@duck.com copied to clipboard.',
             githubAria: 'GitHub (opens in a new tab)',
             linkedinAria: 'LinkedIn (opens in a new tab)',
+            blogSubtitle: 'Notes on full stack engineering, UX design, philosophy, and other fun things.',
+            blogFilterGroup: 'Filter posts by language',
+            filterAll: 'All',
+            rssAria: 'Blog RSS feed',
+            noPostsInFilter: 'No posts in this language yet.',
+            noPostsYet: 'No posts published yet. Check back soon!',
+            backToBlog: 'Back to blog',
+            olderPost: 'Older',
+            newerPost: 'Newer',
+            copyCode: 'Copy',
+            codeCopied: 'Copied!',
+            notFoundTitle: 'Page not found',
+            notFoundDesc: "The page you are looking for doesn't exist or has moved.",
+            goHome: 'Back to home',
+            goBlog: 'Visit blog',
         },
     };
 
-    let currentLang = 'pt-BR';
+    let currentLang = 'en';
     let currentTheme = 'dark';
     let copyResetTimer = null;
 
@@ -74,7 +106,7 @@
 
         const browserLangs = navigator.languages && navigator.languages.length
             ? navigator.languages
-            : [navigator.language || 'pt-BR'];
+            : [navigator.language || 'en'];
 
         for (const lang of browserLangs) {
             if (typeof lang === 'string' && lang.toLowerCase().startsWith('pt')) {
@@ -138,11 +170,14 @@
         const dict = translations[lang];
 
         document.documentElement.lang = lang;
-        document.title = dict.title;
 
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            metaDesc.setAttribute('content', dict.description);
+        // Only override <title> & meta description on the home landing page
+        if (document.body.classList.contains('is-home')) {
+            document.title = dict.title;
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) {
+                metaDesc.setAttribute('content', dict.description);
+            }
         }
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -180,6 +215,11 @@
             const label = copyBtn.querySelector('.copy-label');
             if (label) label.textContent = dict.copied;
         }
+
+        // Keep code copy buttons localized
+        document.querySelectorAll('.code-copy-btn').forEach((btn) => {
+            btn.textContent = btn.classList.contains('is-copied') ? dict.codeCopied : dict.copyCode;
+        });
 
         if (persist) {
             setSavedStorage(LANG_STORAGE_KEY, lang);
@@ -229,9 +269,73 @@
                     if (statusEl) statusEl.textContent = '';
                 }, 2200);
             } catch {
-                // Fallback: open mailto if clipboard is blocked
                 window.location.href = `mailto:${email}`;
             }
+        });
+    }
+
+    function setupBlogFilters() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const postCards = document.querySelectorAll('#post-list .post-card');
+        const emptyState = document.getElementById('empty-filter-state');
+        if (!filterButtons.length || !postCards.length) return;
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter') || 'all';
+
+                filterButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+
+                let visibleCount = 0;
+                postCards.forEach((card) => {
+                    const postLang = card.getAttribute('data-post-lang');
+                    const show = filter === 'all' || postLang === filter;
+                    card.hidden = !show;
+                    if (show) visibleCount += 1;
+                });
+
+                if (emptyState) {
+                    emptyState.hidden = visibleCount > 0;
+                }
+            });
+        });
+    }
+
+    function setupCodeCopyButtons() {
+        const blocks = document.querySelectorAll('.prose .highlight');
+        if (!blocks.length) return;
+
+        blocks.forEach((block) => {
+            const codeEl = block.querySelector('pre code');
+            if (!codeEl) return;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'code-copy-btn';
+            btn.textContent = translations[currentLang].copyCode;
+
+            let timer = null;
+            btn.addEventListener('click', async () => {
+                try {
+                    await copyToClipboard(codeEl.textContent || '');
+                    btn.classList.add('is-copied');
+                    btn.textContent = translations[currentLang].codeCopied;
+
+                    if (timer) clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        btn.classList.remove('is-copied');
+                        btn.textContent = translations[currentLang].copyCode;
+                    }, 1800);
+                } catch {
+                    // Ignore clipboard failure
+                }
+            });
+
+            block.appendChild(btn);
         });
     }
 
@@ -285,6 +389,8 @@
         setupThemeToggle();
         setupLanguageButtons();
         setupCopyButton();
+        setupBlogFilters();
+        setupCodeCopyButtons();
         setupFooterYear();
     });
 })();
