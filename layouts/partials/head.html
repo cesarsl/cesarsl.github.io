@@ -2,6 +2,8 @@
 {{- $pageDesc := .Description | default .Summary | default .Site.Params.description | plainify | htmlUnescape | truncate 180 -}}
 {{- $ogImagePath := .Params.ogImage | default .Site.Params.ogImage -}}
 {{- $ogImage := $ogImagePath | absURL -}}
+{{- $mainCSS := resources.Get "styles/main.css" | minify | fingerprint -}}
+{{- $mainJS := resources.Get "scripts/main.js" | minify | fingerprint -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
@@ -39,11 +41,15 @@
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $pageTitle }}">
 
+<!-- Structured Data (JSON-LD) -->
+{{- partial "jsonld.html" . }}
+
 <!-- RSS Feed -->
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} — Blog" href="{{ "blog/index.xml" | absURL }}">
 
-<!-- Favicon -->
+<!-- Favicon & Preloads -->
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-var.woff2" crossorigin>
 
 <!-- Prevent flash of wrong theme before first paint -->
 <script>
@@ -60,12 +66,10 @@
     })();
 </script>
 
-<!-- Fonts & Styles -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles/main.css">
+<!-- Fingerprinted Styles & Scripts (Hugo Pipes) -->
+<link rel="stylesheet" href="{{ $mainCSS.RelPermalink }}" integrity="{{ $mainCSS.Data.Integrity }}" crossorigin="anonymous">
 {{- if not .IsHome }}
-<link rel="stylesheet" href="/styles/syntax.css">
+{{- $syntaxCSS := resources.Get "styles/syntax.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $syntaxCSS.RelPermalink }}" integrity="{{ $syntaxCSS.Data.Integrity }}" crossorigin="anonymous">
 {{- end }}
-<script src="/scripts/main.js" defer></script>
+<script src="{{ $mainJS.RelPermalink }}" integrity="{{ $mainJS.Data.Integrity }}" crossorigin="anonymous" defer></script>

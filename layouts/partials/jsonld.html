@@ -1,0 +1,50 @@
+{{- if .IsHome -}}
+{{- $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" .Site.Params.author
+    "url" .Site.BaseURL
+    "jobTitle" .Site.Params.role
+    "email" (printf "mailto:%s" .Site.Params.email)
+    "image" (.Site.Params.ogImage | absURL)
+    "sameAs" (slice .Site.Params.github .Site.Params.linkedin)
+-}}
+{{- $website := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" .Site.Title
+    "url" .Site.BaseURL
+    "description" .Site.Params.description
+    "inLanguage" (slice "en" "pt-BR")
+-}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "blog") -}}
+{{- $postLang := lower (.Params.lang | default "en") -}}
+{{- $inLang := cond (hasPrefix $postLang "pt") "pt-BR" "en" -}}
+{{- $desc := .Description | default .Summary | plainify | htmlUnescape | truncate 180 -}}
+{{- $ogImg := (.Params.ogImage | default .Site.Params.ogImage) | absURL -}}
+{{- $author := dict
+    "@type" "Person"
+    "name" .Site.Params.author
+    "url" .Site.BaseURL
+-}}
+{{- $post := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" $inLang
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "image" $ogImg
+    "author" $author
+    "publisher" $author
+-}}
+{{- with .Params.tags -}}
+{{- $post = merge $post (dict "keywords" .) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end -}}
