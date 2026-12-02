@@ -1,0 +1,40 @@
+{{- $page := .page -}}
+{{- $targetLang := .lang -}}
+{{- $rssLang := .rssLang -}}
+{{- $feedTitle := .title -}}
+{{- $feedDesc := .description -}}
+{{- $selfURL := .selfURL -}}
+{{- $items := slice -}}
+{{- range $page.RegularPages.ByDate.Reverse -}}
+    {{- $pLang := lower (.Params.lang | default "en") -}}
+    {{- $pCode := cond (hasPrefix $pLang "pt") "pt" "en" -}}
+    {{- if or (eq $targetLang "all") (eq $pCode $targetLang) -}}
+        {{- $items = $items | append . -}}
+    {{- end -}}
+{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $feedTitle }}</title>
+    <link>{{ $page.Permalink }}</link>
+    <description>{{ $feedDesc }}</description>
+    <generator>Hugo</generator>
+    <language>{{ $rssLang }}</language>
+    {{- with $page.Site.Params.author }}
+    <managingEditor>{{ $page.Site.Params.email }} ({{ . }})</managingEditor>
+    {{- end }}
+    {{- with index $items 0 }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    <atom:link href="{{ $selfURL }}" rel="self" type="application/rss+xml" />
+    {{- range $items }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <description>{{ .Description | default .Summary | plainify | htmlUnescape }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

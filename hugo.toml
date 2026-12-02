@@ -31,6 +31,18 @@ summaryLength = 35
     lineNos = false
     tabWidth = 4
 
+[outputFormats]
+  [outputFormats.RSS_EN]
+    mediaType = "application/rss+xml"
+    baseName = "en"
+    isPlainText = false
+    rel = "alternate"
+  [outputFormats.RSS_PT]
+    mediaType = "application/rss+xml"
+    baseName = "pt"
+    isPlainText = false
+    rel = "alternate"
+
 [outputs]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]

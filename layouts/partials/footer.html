@@ -2,6 +2,6 @@
     <span>&copy; <span id="year">{{ now.Format "2006" }}</span> {{ .Site.Params.author }}</span>
     {{- if not .IsHome }}
     <span class="footer-dot" aria-hidden="true">&middot;</span>
-    <a href="/blog/index.xml" class="footer-link">RSS</a>
+    <a href="/blog/en.xml" class="footer-link" data-rss-link>RSS</a>
     {{- end }}
 </footer>

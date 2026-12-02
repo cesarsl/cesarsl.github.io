@@ -1,0 +1,8 @@
+{{- partial "rss-feed.xml" (dict
+    "page" .
+    "lang" "en"
+    "rssLang" "en-us"
+    "title" (printf "%s | Blog (EN)" .Site.Title)
+    "description" "Notes on full stack engineering, UX design, philosophy, and other fun things."
+    "selfURL" ("blog/en.xml" | absURL)
+) -}}

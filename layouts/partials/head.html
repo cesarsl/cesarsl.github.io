@@ -47,8 +47,10 @@
 <!-- Structured Data (JSON-LD) -->
 {{- partial "jsonld.html" . }}
 
-<!-- RSS Feed -->
-<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} | Blog" href="{{ "blog/index.xml" | absURL }}">
+<!-- RSS Feeds -->
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} | Blog (EN)" href="{{ "blog/en.xml" | absURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} | Blog (PT)" href="{{ "blog/pt.xml" | absURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} | Blog (All)" href="{{ "blog/index.xml" | absURL }}">
 
 <!-- Favicon & Preloads -->
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">

@@ -229,6 +229,12 @@
         updateThemeToggleLabel();
         syncPostListEmptyState(siteLang);
 
+        // Sync RSS links to the active language feed
+        const rssHref = siteLang === 'pt' ? '/blog/pt.xml' : '/blog/en.xml';
+        document.querySelectorAll('[data-rss-link]').forEach((link) => {
+            link.setAttribute('href', rssHref);
+        });
+
         // Keep copy button label consistent if currently in copied state
         const copyBtn = document.getElementById('copy-email');
         if (copyBtn && copyBtn.classList.contains('is-copied')) {
