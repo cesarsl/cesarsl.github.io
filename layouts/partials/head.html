@@ -52,17 +52,32 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-var.woff2" crossorigin>
 <link rel="preload" as="image" href="/images/bg.svg" fetchpriority="high">
 
-<!-- Prevent flash of wrong theme before first paint -->
+<!-- Prevent flash of wrong theme or language before first paint -->
 <script>
     (function () {
         try {
-            var saved = localStorage.getItem('cesarsl-theme');
-            var theme = saved === 'light' || saved === 'dark'
-                ? saved
+            var savedTheme = localStorage.getItem('cesarsl-theme');
+            var theme = savedTheme === 'light' || savedTheme === 'dark'
+                ? savedTheme
                 : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
             document.documentElement.dataset.theme = theme;
             var tc = document.querySelector('meta[name="theme-color"]');
             if (tc) tc.setAttribute('content', theme === 'light' ? '#f3f4f5' : '#222222');
+
+            var savedLang = localStorage.getItem('cesarsl-lang');
+            var siteLang = 'en';
+            if (savedLang === 'pt-BR') {
+                siteLang = 'pt';
+            } else if (savedLang !== 'en') {
+                var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+                for (var i = 0; i < langs.length; i++) {
+                    if (typeof langs[i] === 'string' && langs[i].toLowerCase().indexOf('pt') === 0) {
+                        siteLang = 'pt';
+                        break;
+                    }
+                }
+            }
+            document.documentElement.dataset.siteLang = siteLang;
         } catch (e) {}
     })();
 </script>

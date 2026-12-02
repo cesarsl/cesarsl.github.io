@@ -691,46 +691,28 @@ body {
     outline-offset: 2px;
 }
 
-/* Blog language filter bar */
-.blog-filter-bar {
-    margin-top: 24px;
-    display: inline-flex;
-    align-items: center;
-    padding: 3px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+/* Language-scoped post list visibility (zero-flicker via data-site-lang) */
+[data-site-lang='en'] .post-card[data-post-lang='pt'],
+[data-site-lang='pt'] .post-card[data-post-lang='en'] {
+    display: none;
 }
 
-.filter-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+.translation-link {
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity var(--transition-fast);
 }
 
-.filter-btn:hover {
-    color: var(--text-primary);
+.translation-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.filter-btn.is-active {
-    background: var(--accent);
-    color: var(--accent-ink);
-}
-
-.filter-btn:focus-visible {
+.translation-link:focus-visible {
     outline: 2px solid var(--accent-text);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 /* Post cards list */

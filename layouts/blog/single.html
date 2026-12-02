@@ -2,9 +2,34 @@
 {{- $postLang := lower (.Params.lang | default "en") -}}
 {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
 {{- $hasToc := and (ne .Params.toc false) (gt (len (findRE "<li" .TableOfContents)) 1) -}}
+{{- $sameLang := slice -}}
+{{- range .CurrentSection.RegularPages.ByDate -}}
+    {{- $pLang := lower (.Params.lang | default "en") -}}
+    {{- $pCode := cond (hasPrefix $pLang "pt") "pt" "en" -}}
+    {{- if eq $pCode $langCode -}}
+        {{- $sameLang = $sameLang | append . -}}
+    {{- end -}}
+{{- end -}}
+{{- $prevPost := false -}}
+{{- $nextPost := false -}}
+{{- range $i, $p := $sameLang -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+        {{- if gt $i 0 -}}
+            {{- $prevPost = index $sameLang (sub $i 1) -}}
+        {{- end -}}
+        {{- if lt (add $i 1) (len $sameLang) -}}
+            {{- $nextPost = index $sameLang (add $i 1) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
-<article class="article-container" lang="{{ if eq $langCode "pt" }}pt-BR{{ else }}en{{ end }}">
+<article
+    class="article-container"
+    lang="{{ if eq $langCode "pt" }}pt-BR{{ else }}en{{ end }}"
+    data-post-lang="{{ $langCode }}"
+    {{- with .Params.translation }} data-translation-url="{{ . }}"{{ end -}}
+>
     <a href="/blog/" class="back-link reveal reveal-1">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"></path>
@@ -18,6 +43,14 @@
             <span class="meta-dot" aria-hidden="true">&middot;</span>
             <span class="read-time">{{ .ReadingTime }} min</span>
             <span class="lang-badge">{{ upper $langCode }}</span>
+            {{- with .Params.translation }}
+            <span class="meta-dot" aria-hidden="true">&middot;</span>
+            <a
+                href="{{ . }}"
+                class="translation-link"
+                data-target-lang="{{ if eq $langCode "pt" }}en{{ else }}pt-BR{{ end }}"
+            >{{ if eq $langCode "pt" }}Read in English{{ else }}Ler em Português{{ end }}</a>
+            {{- end }}
         </div>
 
         <h1 class="article-title">{{ .Title }}</h1>
@@ -53,15 +86,15 @@
         {{ .Content }}
     </div>
 
-    {{- if or .PrevInSection .NextInSection }}
+    {{- if or $prevPost $nextPost }}
     <nav class="article-nav" aria-label="Post navigation">
-        {{- with .PrevInSection }}
+        {{- with $prevPost }}
         <a href="{{ .RelPermalink }}" class="article-nav-card">
             <span class="article-nav-label" data-i18n="olderPost">Older</span>
             <span class="article-nav-title">{{ .Title }}</span>
         </a>
         {{- end }}
-        {{- with .NextInSection }}
+        {{- with $nextPost }}
         <a href="{{ .RelPermalink }}" class="article-nav-card article-nav-card--next">
             <span class="article-nav-label" data-i18n="newerPost">Newer</span>
             <span class="article-nav-title">{{ .Title }}</span>

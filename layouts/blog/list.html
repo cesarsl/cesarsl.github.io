@@ -15,12 +15,6 @@
         <p class="blog-subtitle" data-i18n="blogSubtitle">
             Notes on full stack engineering, UX design, philosophy, and other fun things.
         </p>
-
-        <div class="blog-filter-bar" role="group" aria-label="Filter posts by language" data-i18n-aria="blogFilterGroup">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
-            <button type="button" class="filter-btn" data-filter="en" aria-pressed="false">EN</button>
-            <button type="button" class="filter-btn" data-filter="pt" aria-pressed="false">PT</button>
-        </div>
     </header>
 
     {{- $posts := .RegularPages.ByDate.Reverse -}}
@@ -35,7 +29,6 @@
                     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
                     <span class="meta-dot" aria-hidden="true">&middot;</span>
                     <span class="read-time">{{ .ReadingTime }} min</span>
-                    <span class="lang-badge">{{ upper $langCode }}</span>
                 </div>
                 <h2 class="post-card-title">{{ .Title }}</h2>
                 {{- with .Description | default .Summary }}

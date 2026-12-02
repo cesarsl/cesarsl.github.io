@@ -169,9 +169,26 @@
         if (!translations[lang]) return;
 
         currentLang = lang;
+        const siteLang = lang.toLowerCase().startsWith('pt') ? 'pt' : 'en';
         const dict = translations[lang];
 
         document.documentElement.lang = lang;
+        document.documentElement.dataset.siteLang = siteLang;
+
+        if (persist) {
+            setSavedStorage(LANG_STORAGE_KEY, lang);
+
+            // If reading a post that has a linked translation in the selected language, navigate to it
+            const article = document.querySelector('.article-container[data-translation-url]');
+            if (article) {
+                const postLang = article.getAttribute('data-post-lang');
+                const translationUrl = article.getAttribute('data-translation-url');
+                if (translationUrl && postLang && postLang !== siteLang) {
+                    window.location.href = translationUrl;
+                    return;
+                }
+            }
+        }
 
         // Only override <title> & meta description on the home landing page
         if (document.body.classList.contains('is-home')) {
@@ -210,6 +227,7 @@
         });
 
         updateThemeToggleLabel();
+        syncPostListEmptyState(siteLang);
 
         // Keep copy button label consistent if currently in copied state
         const copyBtn = document.getElementById('copy-email');
@@ -222,10 +240,6 @@
         document.querySelectorAll('.code-copy-btn').forEach((btn) => {
             btn.textContent = btn.classList.contains('is-copied') ? dict.codeCopied : dict.copyCode;
         });
-
-        if (persist) {
-            setSavedStorage(LANG_STORAGE_KEY, lang);
-        }
     }
 
     async function copyToClipboard(text) {
@@ -276,33 +290,25 @@
         });
     }
 
-    function setupBlogFilters() {
-        const filterButtons = document.querySelectorAll('.filter-btn');
+    function syncPostListEmptyState(siteLang) {
         const postCards = document.querySelectorAll('#post-list .post-card');
         const emptyState = document.getElementById('empty-filter-state');
-        if (!filterButtons.length || !postCards.length) return;
+        if (!postCards.length || !emptyState) return;
 
-        filterButtons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-filter') || 'all';
+        let visibleCount = 0;
+        postCards.forEach((card) => {
+            if (card.getAttribute('data-post-lang') === siteLang) {
+                visibleCount += 1;
+            }
+        });
+        emptyState.hidden = visibleCount > 0;
+    }
 
-                filterButtons.forEach((b) => {
-                    const active = b === btn;
-                    b.classList.toggle('is-active', active);
-                    b.setAttribute('aria-pressed', String(active));
-                });
-
-                let visibleCount = 0;
-                postCards.forEach((card) => {
-                    const postLang = card.getAttribute('data-post-lang');
-                    const show = filter === 'all' || postLang === filter;
-                    card.hidden = !show;
-                    if (show) visibleCount += 1;
-                });
-
-                if (emptyState) {
-                    emptyState.hidden = visibleCount > 0;
-                }
+    function setupTranslationLinks() {
+        document.querySelectorAll('.translation-link[data-target-lang]').forEach((link) => {
+            link.addEventListener('click', () => {
+                const target = link.getAttribute('data-target-lang');
+                if (target) setSavedStorage(LANG_STORAGE_KEY, target);
             });
         });
     }
@@ -475,7 +481,7 @@
         setupThemeToggle();
         setupLanguageButtons();
         setupCopyButton();
-        setupBlogFilters();
+        setupTranslationLinks();
         setupCodeCopyButtons();
         setupCodeTabs();
         setupReadingProgress();

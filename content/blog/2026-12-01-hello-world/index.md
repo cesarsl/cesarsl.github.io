@@ -4,6 +4,7 @@ slug: "hello-world"
 description: "First post on the refreshed site: a small space for notes on full stack engineering, UX design, philosophy, and other fun things."
 date: 2026-12-01T23:31:00-03:00
 lang: "en"
+translation: "/blog/2026/12/ola-mundo/"
 tags: ["meta", "web"]
 draft: false
 toc: false
