@@ -12,7 +12,8 @@
     {{- if and $base $fontBold $fontMed -}}
         {{- $postLang := lower (.Params.lang | default "en") -}}
         {{- $langCode := cond (hasPrefix $postLang "pt") "PT" "EN" -}}
-        {{- $meta := printf "%s  ·  %d MIN  ·  %s" (upper (.Date.Format "Jan 2, 2006")) .ReadingTime $langCode -}}
+        {{- $dateStr := partial "format-date.html" (dict "date" .Date "lang" $postLang "style" "compact") -}}
+        {{- $meta := printf "%s  ·  %d MIN  ·  %s" (upper $dateStr) .ReadingTime $langCode -}}
         {{- $titleSize := cond (gt (len .Title) 54) 48 56 -}}
         {{- $optsMeta := dict
             "color" "#08FF77"

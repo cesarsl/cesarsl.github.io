@@ -26,7 +26,7 @@
         <article class="post-card" data-post-lang="{{ $langCode }}">
             <a href="{{ .RelPermalink }}" class="post-card-link">
                 <div class="post-meta">
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "format-date.html" (dict "date" .Date "lang" $langCode) }}</time>
                     <span class="meta-dot" aria-hidden="true">&middot;</span>
                     <span class="read-time">{{ .ReadingTime }} min</span>
                 </div>

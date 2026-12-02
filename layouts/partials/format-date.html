@@ -1,0 +1,14 @@
+{{- $date := .date -}}
+{{- $lang := lower (.lang | default "en") -}}
+{{- $style := .style | default "default" -}}
+{{- $result := $date.Format "Jan 2, 2006" -}}
+{{- if hasPrefix $lang "pt" -}}
+    {{- $months := slice "" "jan" "fev" "mar" "abr" "mai" "jun" "jul" "ago" "set" "out" "nov" "dez" -}}
+    {{- $m := index $months (int $date.Month) -}}
+    {{- if eq $style "compact" -}}
+        {{- $result = printf "%d %s %d" $date.Day $m $date.Year -}}
+    {{- else -}}
+        {{- $result = printf "%d de %s. de %d" $date.Day $m $date.Year -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}
