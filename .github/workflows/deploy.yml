@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - "README.md"
+      - "scripts/**"
+      - ".gitignore"
+      - ".editorconfig"
+      - ".github/dependabot.yml"
   workflow_dispatch:
 
 permissions:
