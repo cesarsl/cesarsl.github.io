@@ -13,6 +13,8 @@ After leaving this site as a minimal placeholder for a long time, I finally fini
 
 The goal is simple: keep a fast, quiet corner on the web to write down thoughts on **full stack engineering**, **UX design**, **philosophy**, and whatever else catches my curiosity along the way.
 
+### Go
+
 ```go
 package main
 
@@ -21,6 +23,32 @@ import "fmt"
 func main() {
 	fmt.Println("Hello, World!")
 }
+```
+
+### JavaScript
+
+```javascript
+const greet = (target = "World") => `Hello, ${target}!`;
+
+console.log(greet());
+```
+
+### Python
+
+```python
+def greet(target: str = "World") -> str:
+    return f"Hello, {target}!"
+
+
+if __name__ == "__main__":
+    print(greet())
+```
+
+### Bash / sh
+
+```bash
+#!/usr/bin/env bash
+printf 'Hello, %s!\n' "${1:-World}"
 ```
 
 More posts coming soon — in English and Portuguese. Thanks for stopping by!
