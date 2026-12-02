@@ -1,6 +1,9 @@
 {{ define "main" }}
 {{- $postLang := lower (.Params.lang | default "en") -}}
 {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
+{{- $hasToc := and (ne .Params.toc false) (gt (len (findRE "<li" .TableOfContents)) 1) -}}
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
 <article class="article-container" lang="{{ if eq $langCode "pt" }}pt-BR{{ else }}en{{ end }}">
     <a href="/blog/" class="back-link reveal reveal-1">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -31,6 +34,20 @@
         </div>
         {{- end }}
     </header>
+
+    {{- if $hasToc }}
+    <details class="toc-card reveal reveal-2">
+        <summary class="toc-summary">
+            <span data-i18n="tocTitle">On this page</span>
+            <svg class="toc-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+            </svg>
+        </summary>
+        <nav class="toc-nav" aria-label="Table of contents">
+            {{ .TableOfContents }}
+        </nav>
+    </details>
+    {{- end }}
 
     <div class="prose reveal reveal-2">
         {{ .Content }}

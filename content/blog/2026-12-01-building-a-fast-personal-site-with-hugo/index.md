@@ -40,6 +40,9 @@ draft: false
 ---
 ```
 
+> [!TIP]
+> Put post-specific screenshots or diagrams right beside `index.md` and reference them with relative paths like `![Diagram](diagram.png)`.
+
 ## Build-Time Syntax Highlighting
 
 Code blocks are highlighted at build time with Chroma using CSS classes instead of inline styles. That means switching between dark and light themes updates code readability immediately with zero layout shift:
@@ -61,6 +64,9 @@ func main() {
 ```
 
 > Good developer experience and good user experience reinforce each other: when the stack stays simple and fast, it's much easier to care about the craft of every detail.
+
+> [!NOTE]
+> Every blog post also gets an auto-generated `1200×630` Open Graph social card at build time via Hugo's native `images.Text` pipeline (or override it anytime with `ogImage:` in frontmatter).
 
 ## What's Next
 

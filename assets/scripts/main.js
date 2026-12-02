@@ -33,6 +33,7 @@
             noPostsInFilter: 'Nenhum post neste idioma ainda.',
             noPostsYet: 'Nenhum post publicado ainda. Volte em breve!',
             backToBlog: 'Voltar para o blog',
+            tocTitle: 'Neste artigo',
             olderPost: 'Anterior',
             newerPost: 'Próximo',
             copyCode: 'Copiar',
@@ -67,6 +68,7 @@
             noPostsInFilter: 'No posts in this language yet.',
             noPostsYet: 'No posts published yet. Check back soon!',
             backToBlog: 'Back to blog',
+            tocTitle: 'On this page',
             olderPost: 'Older',
             newerPost: 'Newer',
             copyCode: 'Copy',
@@ -373,6 +375,36 @@
         }
     }
 
+    function setupReadingProgress() {
+        const bar = document.getElementById('reading-progress');
+        const article = document.querySelector('.article-container');
+        if (!bar || !article) return;
+
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const rect = article.getBoundingClientRect();
+            const total = article.offsetHeight - window.innerHeight;
+            if (total <= 0) {
+                bar.style.transform = 'scaleX(0)';
+                return;
+            }
+            const progress = Math.min(1, Math.max(0, -rect.top / total));
+            bar.style.transform = `scaleX(${progress})`;
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        update();
+    }
+
     function setupFooterYear() {
         const yearEl = document.getElementById('year');
         if (yearEl) {
@@ -391,6 +423,7 @@
         setupCopyButton();
         setupBlogFilters();
         setupCodeCopyButtons();
+        setupReadingProgress();
         setupFooterYear();
     });
 })();

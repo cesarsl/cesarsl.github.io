@@ -1,0 +1,55 @@
+{{- $result := dict
+    "url" (.Site.Params.ogImage | absURL)
+    "width" .Site.Params.ogImageWidth
+    "height" .Site.Params.ogImageHeight
+-}}
+{{- if .Params.ogImage -}}
+    {{- $result = dict "url" (.Params.ogImage | absURL) "width" 0 "height" 0 -}}
+{{- else if and .IsPage (eq .Section "blog") -}}
+    {{- $base := resources.Get "og/template.png" -}}
+    {{- $fontBold := resources.Get "og/Inter-Bold.ttf" -}}
+    {{- $fontMed := resources.Get "og/Inter-Medium.ttf" -}}
+    {{- if and $base $fontBold $fontMed -}}
+        {{- $postLang := lower (.Params.lang | default "en") -}}
+        {{- $langCode := cond (hasPrefix $postLang "pt") "PT" "EN" -}}
+        {{- $meta := printf "%s  ·  %d MIN  ·  %s" (upper (.Date.Format "Jan 2, 2006")) .ReadingTime $langCode -}}
+        {{- $titleSize := cond (gt (len .Title) 54) 48 56 -}}
+        {{- $optsMeta := dict
+            "color" "#08FF77"
+            "size" 22
+            "linespacing" 8
+            "x" 84
+            "y" 86
+            "font" $fontMed
+        -}}
+        {{- $optsTitle := dict
+            "color" "#F5F5F5"
+            "size" $titleSize
+            "linespacing" 14
+            "x" 84
+            "y" 146
+            "font" $fontBold
+        -}}
+        {{- $img := $base | images.Filter (images.Text $meta $optsMeta) (images.Text .Title $optsTitle) -}}
+        {{- with .Params.tags -}}
+            {{- $tagSlice := slice -}}
+            {{- range first 4 . -}}
+                {{- $tagSlice = $tagSlice | append (printf "#%s" .) -}}
+            {{- end -}}
+            {{- $tagsStr := delimit $tagSlice "   " -}}
+            {{- $optsTags := dict
+                "color" "#A1A1AA"
+                "size" 22
+                "linespacing" 8
+                "x" 84
+                "y" 428
+                "font" $fontMed
+            -}}
+            {{- $img = $img | images.Filter (images.Text $tagsStr $optsTags) -}}
+        {{- end -}}
+        {{- $slug := .Slug | default .File.ContentBaseName | urlize -}}
+        {{- $img = $img | resources.Copy (printf "images/og/%s.png" $slug) | fingerprint -}}
+        {{- $result = dict "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

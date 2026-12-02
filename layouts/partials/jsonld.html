@@ -23,7 +23,8 @@
 {{- $postLang := lower (.Params.lang | default "en") -}}
 {{- $inLang := cond (hasPrefix $postLang "pt") "pt-BR" "en" -}}
 {{- $desc := .Description | default .Summary | plainify | htmlUnescape | truncate 180 -}}
-{{- $ogImg := (.Params.ogImage | default .Site.Params.ogImage) | absURL -}}
+{{- $og := partial "og-image.html" . -}}
+{{- $ogImg := $og.url -}}
 {{- $author := dict
     "@type" "Person"
     "name" .Site.Params.author
