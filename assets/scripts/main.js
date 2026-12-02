@@ -10,6 +10,7 @@
     const translations = {
         'pt-BR': {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
+            aboutTitle: 'Sobre | César Souza Liedke',
             description:
                 'Unindo engenharia full stack e UX design para criar produtos digitais rápidos, claros e bem resolvidos. Entre em contato por e-mail, GitHub ou LinkedIn.',
             skipLink: 'Ir para o conteúdo principal',
@@ -53,6 +54,7 @@
             cmdGroupPages: 'Páginas',
             cmdGroupActions: 'Ações',
             cmdHome: 'Início',
+            cmdAbout: 'Sobre',
             cmdBlog: 'Blog',
             cmdRss: 'Feed RSS (PT)',
             cmdSwitchLang: 'Mudar idioma para English',
@@ -62,6 +64,7 @@
         },
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
+            aboutTitle: 'About | César Souza Liedke',
             description:
                 'Full stack engineering and UX design for fast, clear, thoughtful digital products. Connect via email, GitHub, or LinkedIn.',
             skipLink: 'Skip to main content',
@@ -105,6 +108,7 @@
             cmdGroupPages: 'Pages',
             cmdGroupActions: 'Actions',
             cmdHome: 'Home',
+            cmdAbout: 'About',
             cmdBlog: 'Blog',
             cmdRss: 'RSS Feed (EN)',
             cmdSwitchLang: 'Switch language to Português',
@@ -224,13 +228,15 @@
             }
         }
 
-        // Only override <title> & meta description on the home landing page
+        // Update <title> & meta description on home, or localized <title> on /about/
         if (document.body.classList.contains('is-home')) {
             document.title = dict.title;
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
                 metaDesc.setAttribute('content', dict.description);
             }
+        } else if (document.querySelector('.about-container') && dict.aboutTitle) {
+            document.title = dict.aboutTitle;
         }
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -586,6 +592,15 @@
                     },
                 },
                 {
+                    title: dict.cmdAbout,
+                    sub: '/about/',
+                    meta: 'Page',
+                    keywords: 'about sobre bio experience resume cv sap globo neoway',
+                    run: () => {
+                        window.location.href = '/about/';
+                    },
+                },
+                {
                     title: dict.cmdBlog,
                     sub: '/blog/',
                     meta: 'Page',
@@ -810,6 +825,14 @@
         });
     }
 
+    function setupPrintButtons() {
+        document.querySelectorAll('[data-print-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                window.print();
+            });
+        });
+    }
+
     function setupFooterYear() {
         const yearEl = document.getElementById('year');
         if (yearEl) {
@@ -831,6 +854,7 @@
         setupCodeTabs();
         setupReadingProgress();
         setupCommandPalette();
+        setupPrintButtons();
         setupFooterYear();
     });
 })();

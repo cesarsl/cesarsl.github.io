@@ -1,0 +1,445 @@
+{{ define "main" }}
+<section class="about-container">
+    <!-- English Version -->
+    <div class="lang-block" data-lang-block="en" lang="en">
+        <div class="about-print-header" aria-hidden="true">
+            <div class="about-print-name">{{ .Site.Params.author }}</div>
+            <div class="about-print-meta">
+                {{ .Site.Params.email }} &middot; cesarsl.com.br &middot; github.com/cesarsl &middot; linkedin.com/in/cesarsl
+            </div>
+        </div>
+
+        <header class="about-header reveal reveal-1">
+            <span class="about-eyebrow">Full Stack Engineer &amp; UX Designer &middot; RS, Brazil</span>
+            <div class="about-header-top">
+                <h1 class="about-title">About</h1>
+                <button type="button" class="print-pill" data-print-btn aria-label="Print or save as PDF">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Print / PDF</span>
+                </button>
+            </div>
+            <p class="about-lead">
+                Trying to solve problems with science and technology. I have worked across
+                <strong class="bio-accent">UX design</strong>, <strong class="bio-accent">information architecture</strong>,
+                and <strong class="bio-accent">full stack engineering</strong> since the early 2000s, focusing on clear interfaces,
+                sensible decisions, and reliable software.
+            </p>
+        </header>
+
+        <section class="about-section reveal reveal-2" aria-labelledby="exp-heading-en">
+            <h2 id="exp-heading-en" class="about-section-title">Experience</h2>
+            <ol class="timeline">
+                <li class="timeline-item timeline-item--current">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Infrastructure Full Stack Engineer</h3>
+                            <span class="timeline-period">2024 - Present</span>
+                        </div>
+                        <p class="timeline-company">SAP Labs Latin America (TripIt / SAP Concur) &middot; São Leopoldo, RS</p>
+                        <p class="timeline-desc">
+                            Working on infrastructure and full stack engineering for TripIt (SAP Concur) as part of SAP Labs Latin America.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Full Stack Software Engineer</h3>
+                            <span class="timeline-period">2022 - 2024</span>
+                        </div>
+                        <p class="timeline-company">Neoway &middot; Remote</p>
+                        <p class="timeline-desc">
+                            Worked on cloud infrastructure and backend tooling on GCP, including a Go CLI for Infrastructure-as-Code automation,
+                            Kubernetes/Docker services, observability (Prometheus, Grafana), and MongoDB/PostgreSQL workloads.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Full Stack Developer</h3>
+                            <span class="timeline-period">2021 - 2022</span>
+                        </div>
+                        <p class="timeline-company">Descomplica &middot; Remote</p>
+                        <p class="timeline-desc">
+                            Developed features for the post-graduation learning platform using Vue.js, Node.js, GraphQL, C#, SQL Server, MongoDB, and Azure.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Full Stack Developer &amp; UX Designer</h3>
+                            <span class="timeline-period">2014 - 2021</span>
+                        </div>
+                        <p class="timeline-company">Globo &middot; Rio de Janeiro &amp; Porto Alegre</p>
+                        <p class="timeline-desc">
+                            <strong>Full Stack Developer (2019 - 2021):</strong> Built high-scale content publishing microservices (Python, Go, React, React Native, Node.js, GraphQL, Redis, MongoDB)
+                            and served as Lead Developer founding Globo's multiplatform Design System with Style Dictionary and Storybook.
+                        </p>
+                        <p class="timeline-desc">
+                            <strong>UX Designer (2014 - 2019):</strong> Led UX for globo.com's search platform (A/B testing, data mining, and query prototyping lifting CTR from 30% to 34%),
+                            mobile search, live event coverage, and internal editorial tools.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Senior Information Architect</h3>
+                            <span class="timeline-period">2012 - 2014</span>
+                        </div>
+                        <p class="timeline-company">Terra &middot; Porto Alegre, RS</p>
+                        <p class="timeline-desc">
+                            Designed information architecture and navigation experiences across Grupo Telefônica's digital news portal.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card timeline-card--compact">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Earlier UX, Information Architecture &amp; Web Work</h3>
+                            <span class="timeline-period">2002 - 2012</span>
+                        </div>
+                        <p class="timeline-desc">
+                            UI/UX Designer at <strong>Grupo RBS</strong> (Portal RuralBR), UX Consultant at <strong>RED</strong>,
+                            Information Architect for e-commerce clients at <strong>GAD'Brivia</strong>, and started out in web development
+                            and IT systems at <strong>Unisinos</strong>.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="focus-heading-en">
+            <h2 id="focus-heading-en" class="about-section-title">Focus Areas</h2>
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <h3 class="focus-title">Backend &amp; Cloud</h3>
+                    <p class="focus-desc">
+                        Event-driven microservices, REST &amp; GraphQL APIs, Go, Python, Node.js, SQL/NoSQL, plus AWS, GCP, Docker, Kubernetes, Terraform, and CI/CD.
+                    </p>
+                </div>
+                <div class="focus-card">
+                    <h3 class="focus-title">Frontend &amp; Design Systems</h3>
+                    <p class="focus-desc">
+                        HTML, CSS, JavaScript, React, Vue, multiplatform design systems, performance optimization, accessibility, and fast, low-bloat web interfaces.
+                    </p>
+                </div>
+                <div class="focus-card">
+                    <h3 class="focus-title">UX &amp; HCI</h3>
+                    <p class="focus-desc">
+                        UX Design, UX Research, Information Architecture, Human-Computer Interaction, prototyping, usability testing, and Figma.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="edu-heading-en">
+            <h2 id="edu-heading-en" class="about-section-title">Education</h2>
+            <ul class="edu-list">
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Post-graduate Specialization in Computer Engineering</strong>
+                        <span class="edu-school">UNINTER</span>
+                    </div>
+                    <span class="edu-period">2024 - 2025</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Master's coursework in Computer Science, Human-Computer Interaction (incomplete)</strong>
+                        <span class="edu-school">PUCRS</span>
+                    </div>
+                    <span class="edu-period">2018 - 2019</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Associate's Degree in Computer Systems Analysis</strong>
+                        <span class="edu-school">UNINTER</span>
+                    </div>
+                    <span class="edu-period">2016 - 2018</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Bachelor's Degree in Communication &amp; Media Studies</strong>
+                        <span class="edu-school">Unisinos</span>
+                    </div>
+                    <span class="edu-period">2004 - 2009</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="lang-heading-en">
+            <h2 id="lang-heading-en" class="about-section-title">Languages</h2>
+            <ul class="lang-list">
+                <li class="lang-item">
+                    <strong class="lang-name">Portuguese</strong>
+                    <span class="lang-level">Native</span>
+                </li>
+                <li class="lang-item">
+                    <strong class="lang-name">English</strong>
+                    <span class="lang-level">Fluent</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="beyond-heading-en">
+            <h2 id="beyond-heading-en" class="about-section-title">Beyond Work</h2>
+            <div class="beyond-card">
+                <p>
+                    Away from the keyboard, I enjoy good philosophical questions (along the lines of Plato, Seneca, or Marcus Aurelius),
+                    sci-fi and fantasy (from <em>The Hitchhiker's Guide to the Galaxy</em> and <em>Blade Runner</em> to
+                    <em>The Lord of the Rings</em>, <em>Narnia</em>, and <em>Game of Thrones</em>), tabletop RPGs, video games, and
+                    <em>Magic: The Gathering</em>. Most of it happens with metal, punk rock, or classical music playing in the background.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-cta reveal reveal-3" aria-label="Links">
+            <p class="about-cta-text">Always open to good conversations and interesting ideas.</p>
+            <div class="social-row">
+                <a href="mailto:{{ .Site.Params.email }}" class="social-pill">{{ .Site.Params.email }}</a>
+                <a href="{{ .Site.Params.github }}" class="social-pill" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="{{ .Site.Params.linkedin }}" class="social-pill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="/blog/" class="social-pill">Read the blog</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portuguese Version -->
+    <div class="lang-block" data-lang-block="pt" lang="pt-BR">
+        <div class="about-print-header" aria-hidden="true">
+            <div class="about-print-name">{{ .Site.Params.author }}</div>
+            <div class="about-print-meta">
+                {{ .Site.Params.email }} &middot; cesarsl.com.br &middot; github.com/cesarsl &middot; linkedin.com/in/cesarsl
+            </div>
+        </div>
+
+        <header class="about-header reveal reveal-1">
+            <span class="about-eyebrow">Engenheiro Full Stack &amp; UX Designer &middot; RS, Brasil</span>
+            <div class="about-header-top">
+                <h1 class="about-title">Sobre</h1>
+                <button type="button" class="print-pill" data-print-btn aria-label="Imprimir ou salvar como PDF">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Imprimir / PDF</span>
+                </button>
+            </div>
+            <p class="about-lead">
+                Buscando resolver problemas com ciência e tecnologia. Trabalho com
+                <strong class="bio-accent">UX design</strong>, <strong class="bio-accent">arquitetura de informação</strong>
+                e <strong class="bio-accent">engenharia full stack</strong> desde o início dos anos 2000, com foco em interfaces claras,
+                decisões sensatas e software confiável.
+            </p>
+        </header>
+
+        <section class="about-section reveal reveal-2" aria-labelledby="exp-heading-pt">
+            <h2 id="exp-heading-pt" class="about-section-title">Experiência</h2>
+            <ol class="timeline">
+                <li class="timeline-item timeline-item--current">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Engenheiro Full Stack de Infraestrutura</h3>
+                            <span class="timeline-period">2024 - Atual</span>
+                        </div>
+                        <p class="timeline-company">SAP Labs Latin America (TripIt / SAP Concur) &middot; São Leopoldo, RS</p>
+                        <p class="timeline-desc">
+                            Atuação em infraestrutura e engenharia full stack no TripIt (SAP Concur), como parte da SAP Labs Latin America.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Engenheiro de Software Full Stack</h3>
+                            <span class="timeline-period">2022 - 2024</span>
+                        </div>
+                        <p class="timeline-company">Neoway &middot; Remoto</p>
+                        <p class="timeline-desc">
+                            Atuação em infraestrutura cloud e ferramentas de backend na GCP, incluindo uma CLI em Go para automação de Infraestrutura como Código,
+                            serviços em Kubernetes/Docker, observabilidade (Prometheus, Grafana) e bancos MongoDB/PostgreSQL.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Desenvolvedor Full Stack</h3>
+                            <span class="timeline-period">2021 - 2022</span>
+                        </div>
+                        <p class="timeline-company">Descomplica &middot; Remoto</p>
+                        <p class="timeline-desc">
+                            Desenvolvimento de funcionalidades para a plataforma de pós-graduação usando Vue.js, Node.js, GraphQL, C#, SQL Server, MongoDB e Azure.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Desenvolvedor Full Stack &amp; UX Designer</h3>
+                            <span class="timeline-period">2014 - 2021</span>
+                        </div>
+                        <p class="timeline-company">Globo &middot; Rio de Janeiro &amp; Porto Alegre</p>
+                        <p class="timeline-desc">
+                            <strong>Desenvolvedor Full Stack (2019 - 2021):</strong> Microsserviços de publicação em alta escala (Python, Go, React, React Native, Node.js, GraphQL, Redis, MongoDB)
+                            e liderança técnica na criação do Design System multiplataforma da Globo com Style Dictionary e Storybook.
+                        </p>
+                        <p class="timeline-desc">
+                            <strong>Designer de UX (2014 - 2019):</strong> Liderança de UX na plataforma de busca da globo.com (testes A/B, mineração de dados e prototipação de queries elevando o CTR de 30% para 34%),
+                            busca mobile, cobertura de eventos ao vivo e ferramentas editoriais internas.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Arquiteto de Informação Sênior</h3>
+                            <span class="timeline-period">2012 - 2014</span>
+                        </div>
+                        <p class="timeline-company">Terra &middot; Porto Alegre, RS</p>
+                        <p class="timeline-desc">
+                            Arquitetura de informação e fluxos de navegação para o portal de notícias digital do Grupo Telefônica.
+                        </p>
+                    </div>
+                </li>
+
+                <li class="timeline-item">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-card timeline-card--compact">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Trabalhos anteriores em UX, Arquitetura de Informação e Web</h3>
+                            <span class="timeline-period">2002 - 2012</span>
+                        </div>
+                        <p class="timeline-desc">
+                            UI/UX Designer no <strong>Grupo RBS</strong> (Portal RuralBR), Consultor de UX na <strong>RED</strong>,
+                            Arquiteto de Informação para projetos de e-commerce na <strong>GAD'Brivia</strong>, e início de carreira em
+                            desenvolvimento web e sistemas internos na <strong>Unisinos</strong>.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="focus-heading-pt">
+            <h2 id="focus-heading-pt" class="about-section-title">Áreas de Foco</h2>
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <h3 class="focus-title">Backend &amp; Cloud</h3>
+                    <p class="focus-desc">
+                        Microsserviços orientados a eventos, APIs REST e GraphQL, Go, Python, Node.js, SQL/NoSQL, além de AWS, GCP, Docker, Kubernetes, Terraform e CI/CD.
+                    </p>
+                </div>
+                <div class="focus-card">
+                    <h3 class="focus-title">Frontend &amp; Design Systems</h3>
+                    <p class="focus-desc">
+                        HTML, CSS, JavaScript, React, Vue, design systems multiplataforma, otimização de performance, acessibilidade e interfaces web rápidas e enxutas.
+                    </p>
+                </div>
+                <div class="focus-card">
+                    <h3 class="focus-title">UX &amp; IHC</h3>
+                    <p class="focus-desc">
+                        UX Design, UX Research, Arquitetura de Informação, Interação Humano-Computador, prototipação, testes de usabilidade e Figma.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="edu-heading-pt">
+            <h2 id="edu-heading-pt" class="about-section-title">Formação</h2>
+            <ul class="edu-list">
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Pós-graduação em Engenharia de Computação</strong>
+                        <span class="edu-school">UNINTER</span>
+                    </div>
+                    <span class="edu-period">2024 - 2025</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Disciplinas de Mestrado em Ciência da Computação, IHC (incompleto)</strong>
+                        <span class="edu-school">PUCRS</span>
+                    </div>
+                    <span class="edu-period">2018 - 2019</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Tecnólogo em Análise e Desenvolvimento de Sistemas</strong>
+                        <span class="edu-school">UNINTER</span>
+                    </div>
+                    <span class="edu-period">2016 - 2018</span>
+                </li>
+                <li class="edu-item">
+                    <div>
+                        <strong class="edu-degree">Bacharelado em Comunicação Social (Publicidade e Propaganda)</strong>
+                        <span class="edu-school">Unisinos</span>
+                    </div>
+                    <span class="edu-period">2004 - 2009</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="lang-heading-pt">
+            <h2 id="lang-heading-pt" class="about-section-title">Idiomas</h2>
+            <ul class="lang-list">
+                <li class="lang-item">
+                    <strong class="lang-name">Português</strong>
+                    <span class="lang-level">Nativo</span>
+                </li>
+                <li class="lang-item">
+                    <strong class="lang-name">Inglês</strong>
+                    <span class="lang-level">Fluente</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section reveal reveal-3" aria-labelledby="beyond-heading-pt">
+            <h2 id="beyond-heading-pt" class="about-section-title">Além do Trabalho</h2>
+            <div class="beyond-card">
+                <p>
+                    Longe do teclado, gosto de boas perguntas filosóficas (na linha de Platão, Sêneca ou Marco Aurélio),
+                    ficção científica e fantasia (de <em>O Guia do Mochileiro das Galáxias</em> e <em>Blade Runner</em> a
+                    <em>O Senhor dos Anéis</em>, <em>Nárnia</em> e <em>Game of Thrones</em>), RPGs, videogames e
+                    <em>Magic: The Gathering</em>. Quase sempre com metal, punk rock ou música clássica tocando ao fundo.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-cta reveal reveal-3" aria-label="Links">
+            <p class="about-cta-text">Sempre aberto para boas conversas e ideias interessantes.</p>
+            <div class="social-row">
+                <a href="mailto:{{ .Site.Params.email }}" class="social-pill">{{ .Site.Params.email }}</a>
+                <a href="{{ .Site.Params.github }}" class="social-pill" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="{{ .Site.Params.linkedin }}" class="social-pill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="/blog/" class="social-pill">Ler o blog</a>
+            </div>
+        </section>
+    </div>
+</section>
+{{ end }}
