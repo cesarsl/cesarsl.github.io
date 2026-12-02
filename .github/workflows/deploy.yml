@@ -10,6 +10,15 @@ on:
       - ".gitignore"
       - ".editorconfig"
       - ".github/dependabot.yml"
+  pull_request:
+    branches:
+      - master
+    paths-ignore:
+      - "README.md"
+      - "scripts/**"
+      - ".gitignore"
+      - ".editorconfig"
+      - ".github/dependabot.yml"
   workflow_dispatch:
 
 permissions:
@@ -18,8 +27,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}"
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -44,6 +53,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v5
 
@@ -54,11 +64,13 @@ jobs:
         run: hugo --gc --minify
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
