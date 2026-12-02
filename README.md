@@ -50,32 +50,60 @@ Published posts are served at `/blog/YYYY/MM/<slug>/` once `draft: false` is set
 
 ### Authoring Cheatsheet
 
-- **Images (auto-converted to responsive WebP):** Place images right inside the post folder (`content/blog/YYYY-MM-DD-slug/diagram.png`) and embed with an optional caption:
-  ```markdown
-  ![Architecture diagram](diagram.png "Optional figure caption")
-  ```
-- **Callouts:** Supported types are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION`:
-  ```markdown
-  > [!TIP]
-  > Callouts render with themed borders and icons in both dark and light mode.
-  ```
-- **Code tabs:**
-  ````markdown
-  {{< tabs >}}
-  {{< tab "Go" >}}
-  ```go
-  fmt.Println("hello")
-  ```
-  {{< /tab >}}
-  {{< tab "JS" >}}
-  ```js
-  console.log("hello");
-  ```
-  {{< /tab >}}
-  {{< /tabs >}}
-  ````
+#### Images (auto-converted to responsive WebP)
+
+Place images right inside the post folder (`content/blog/YYYY-MM-DD-slug/diagram.png`) and embed with an optional caption:
+
+```text
+![Architecture diagram](diagram.png "Optional figure caption")
+```
+
+#### Callouts
+
+Supported types are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION`:
+
+```text
+> [!TIP]
+> Callouts render with themed borders and icons in both dark and light mode.
+```
+
+> [!TIP]
+> Callouts render with themed borders and icons in both dark and light mode.
+
+#### Code tabs
+
+~~~~text
+{{< tabs >}}
+{{< tab "Go" >}}
+```go
+fmt.Println("hello")
+```
+{{< /tab >}}
+{{< tab "JS" >}}
+```js
+console.log("hello");
+```
+{{< /tab >}}
+{{< /tabs >}}
+~~~~
+
+#### Frontmatter options
+
 - **Table of Contents:** Set `toc: true` in frontmatter on longer articles.
 - **Custom OG image:** Generated automatically at build time; override per post with `ogImage: "/path/to/image.png"` if needed.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Content["content/ (about.md & blog bundles)"] --> Hugo["Hugo Extended v0.171"]
+    Assets["assets/ (CSS, JS, OG template)"] --> Hugo
+    Hugo --> Media["Responsive WebP & 1200x630 OG Cards"]
+    Hugo --> Static["Minified HTML, RSS & index.json"]
+    Media --> Actions["GitHub Actions"]
+    Static --> Actions
+    Actions --> Live["cesarsl.com.br (GitHub Pages)"]
+```
 
 ## Project Structure
 
