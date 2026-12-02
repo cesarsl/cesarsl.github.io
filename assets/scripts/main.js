@@ -42,6 +42,23 @@
             notFoundDesc: 'A página que você procura não existe ou foi movida.',
             goHome: 'Voltar ao início',
             goBlog: 'Ir para o blog',
+            cmdTriggerAria: 'Abrir paleta de comandos',
+            cmdDialogAria: 'Paleta de comandos',
+            cmdPlaceholder: 'Buscar posts ou executar um comando...',
+            cmdClose: 'Fechar',
+            cmdNavigate: 'Navegar',
+            cmdSelect: 'Abrir',
+            cmdNoResults: 'Nenhum resultado encontrado.',
+            cmdGroupPosts: 'Posts',
+            cmdGroupPages: 'Páginas',
+            cmdGroupActions: 'Ações',
+            cmdHome: 'Início',
+            cmdBlog: 'Blog',
+            cmdRss: 'Feed RSS (PT)',
+            cmdSwitchLang: 'Mudar idioma para English',
+            cmdCopyEmail: 'Copiar e-mail (cesarsl@duck.com)',
+            cmdGithub: 'Abrir GitHub',
+            cmdLinkedin: 'Abrir LinkedIn',
         },
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
@@ -77,6 +94,23 @@
             notFoundDesc: "The page you are looking for doesn't exist or has moved.",
             goHome: 'Back to home',
             goBlog: 'Visit blog',
+            cmdTriggerAria: 'Open command palette',
+            cmdDialogAria: 'Command palette',
+            cmdPlaceholder: 'Search posts or run a command...',
+            cmdClose: 'Close',
+            cmdNavigate: 'Navigate',
+            cmdSelect: 'Open',
+            cmdNoResults: 'No matching results.',
+            cmdGroupPosts: 'Posts',
+            cmdGroupPages: 'Pages',
+            cmdGroupActions: 'Actions',
+            cmdHome: 'Home',
+            cmdBlog: 'Blog',
+            cmdRss: 'RSS Feed (EN)',
+            cmdSwitchLang: 'Switch language to Português',
+            cmdCopyEmail: 'Copy email (cesarsl@duck.com)',
+            cmdGithub: 'Open GitHub',
+            cmdLinkedin: 'Open LinkedIn',
         },
     };
 
@@ -246,6 +280,11 @@
         document.querySelectorAll('.code-copy-btn').forEach((btn) => {
             btn.textContent = btn.classList.contains('is-copied') ? dict.codeCopied : dict.copyCode;
         });
+
+        const cmdInput = document.getElementById('cmd-input');
+        if (cmdInput) {
+            cmdInput.setAttribute('placeholder', dict.cmdPlaceholder);
+        }
     }
 
     async function copyToClipboard(text) {
@@ -471,6 +510,306 @@
         update();
     }
 
+    function setupCommandPalette() {
+        const backdrop = document.getElementById('cmd-palette');
+        const trigger = document.getElementById('cmd-trigger');
+        const kbdEl = document.getElementById('cmd-kbd');
+        const input = document.getElementById('cmd-input');
+        const resultsEl = document.getElementById('cmd-results');
+        const closeBtn = document.getElementById('cmd-close');
+        if (!backdrop || !input || !resultsEl) return;
+
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+        if (kbdEl) kbdEl.textContent = isMac ? '⌘K' : 'Ctrl K';
+        if (trigger) trigger.title = isMac ? 'Search & commands (⌘K)' : 'Search & commands (Ctrl+K)';
+
+        let postsCache = null;
+        let flatItems = [];
+        let selectedIndex = 0;
+        let previousFocus = null;
+
+        async function loadPosts() {
+            if (postsCache !== null) return postsCache;
+            try {
+                const res = await fetch('/index.json');
+                if (res.ok) {
+                    const data = await res.json();
+                    postsCache = Array.isArray(data) ? data : [];
+                } else {
+                    postsCache = [];
+                }
+            } catch {
+                postsCache = [];
+            }
+            return postsCache;
+        }
+
+        function normalizeText(value) {
+            return String(value || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        function buildGroups(query) {
+            const q = normalizeText(query.trim());
+            const dict = translations[currentLang];
+            const siteLang = currentLang.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+            const rssHref = siteLang === 'pt' ? '/blog/pt.xml' : '/blog/en.xml';
+
+            const postItems = (postsCache || [])
+                .filter((p) => {
+                    if (!q) return p.lang === siteLang;
+                    const haystack = normalizeText(`${p.title} ${p.description} ${p.url} ${(p.tags || []).join(' ')}`);
+                    return haystack.includes(q);
+                })
+                .map((p) => ({
+                    title: p.title,
+                    sub: p.description,
+                    meta: p.date,
+                    run: () => {
+                        if (p.lang && p.lang !== siteLang) {
+                            setSavedStorage(LANG_STORAGE_KEY, p.lang === 'pt' ? 'pt-BR' : 'en');
+                        }
+                        window.location.href = p.url;
+                    },
+                }));
+
+            const pageItems = [
+                {
+                    title: dict.cmdHome,
+                    sub: '/',
+                    meta: 'Page',
+                    keywords: 'home inicio index landing',
+                    run: () => {
+                        window.location.href = '/';
+                    },
+                },
+                {
+                    title: dict.cmdBlog,
+                    sub: '/blog/',
+                    meta: 'Page',
+                    keywords: 'blog posts articles artigos',
+                    run: () => {
+                        window.location.href = '/blog/';
+                    },
+                },
+                {
+                    title: dict.cmdRss,
+                    sub: rssHref,
+                    meta: 'RSS',
+                    keywords: 'rss feed xml subscribe',
+                    run: () => {
+                        window.location.href = rssHref;
+                    },
+                },
+            ].filter((item) => !q || normalizeText(`${item.title} ${item.sub} ${item.keywords}`).includes(q));
+
+            const actionItems = [
+                {
+                    title: currentTheme === 'dark' ? dict.themeToLight : dict.themeToDark,
+                    sub: currentTheme === 'dark' ? 'Light' : 'Dark',
+                    meta: 'Theme',
+                    keywords: 'theme dark light tema claro escuro',
+                    run: () => {
+                        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+                        closePalette();
+                    },
+                },
+                {
+                    title: dict.cmdSwitchLang,
+                    sub: siteLang === 'pt' ? 'PT -> EN' : 'EN -> PT',
+                    meta: 'Lang',
+                    keywords: 'language idioma english portugues pt en',
+                    run: () => {
+                        closePalette();
+                        applyLanguage(siteLang === 'pt' ? 'en' : 'pt-BR', true);
+                    },
+                },
+                {
+                    title: dict.cmdCopyEmail,
+                    sub: 'cesarsl@duck.com',
+                    meta: 'Copy',
+                    keywords: 'email mail contact contato duck copiar copy',
+                    run: async () => {
+                        try {
+                            await copyToClipboard('cesarsl@duck.com');
+                            const activeBtn = resultsEl.querySelector('.cmd-item.is-selected .cmd-item-meta');
+                            if (activeBtn) activeBtn.textContent = dict.copied;
+                            setTimeout(closePalette, 450);
+                        } catch {
+                            window.location.href = 'mailto:cesarsl@duck.com';
+                            closePalette();
+                        }
+                    },
+                },
+                {
+                    title: dict.cmdGithub,
+                    sub: 'github.com/cesarsl',
+                    meta: 'External',
+                    keywords: 'github code repos',
+                    run: () => {
+                        window.open('https://github.com/cesarsl', '_blank', 'noopener,noreferrer');
+                        closePalette();
+                    },
+                },
+                {
+                    title: dict.cmdLinkedin,
+                    sub: 'linkedin.com/in/cesarliedke',
+                    meta: 'External',
+                    keywords: 'linkedin profile social',
+                    run: () => {
+                        window.open('https://www.linkedin.com/in/cesarliedke/', '_blank', 'noopener,noreferrer');
+                        closePalette();
+                    },
+                },
+            ].filter((item) => !q || normalizeText(`${item.title} ${item.sub} ${item.keywords}`).includes(q));
+
+            const groups = [];
+            if (postItems.length) groups.push({ label: dict.cmdGroupPosts, items: postItems });
+            if (pageItems.length) groups.push({ label: dict.cmdGroupPages, items: pageItems });
+            if (actionItems.length) groups.push({ label: dict.cmdGroupActions, items: actionItems });
+            return groups;
+        }
+
+        function updateSelection(nextIndex) {
+            const buttons = resultsEl.querySelectorAll('.cmd-item');
+            if (!buttons.length) return;
+            selectedIndex = (nextIndex + buttons.length) % buttons.length;
+            buttons.forEach((btn, idx) => {
+                const active = idx === selectedIndex;
+                btn.classList.toggle('is-selected', active);
+                btn.setAttribute('aria-selected', String(active));
+                if (active) btn.scrollIntoView({ block: 'nearest' });
+            });
+        }
+
+        function renderResults() {
+            const groups = buildGroups(input.value);
+            resultsEl.innerHTML = '';
+            flatItems = [];
+            selectedIndex = 0;
+
+            if (!groups.length) {
+                const empty = document.createElement('div');
+                empty.className = 'cmd-empty';
+                empty.textContent = translations[currentLang].cmdNoResults;
+                resultsEl.appendChild(empty);
+                return;
+            }
+
+            groups.forEach((group) => {
+                const heading = document.createElement('div');
+                heading.className = 'cmd-group-label';
+                heading.textContent = group.label;
+                resultsEl.appendChild(heading);
+
+                group.items.forEach((item) => {
+                    const idx = flatItems.length;
+                    flatItems.push(item);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'cmd-item' + (idx === 0 ? ' is-selected' : '');
+                    btn.setAttribute('role', 'option');
+                    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+
+                    const main = document.createElement('span');
+                    main.className = 'cmd-item-main';
+
+                    const title = document.createElement('span');
+                    title.className = 'cmd-item-title';
+                    title.textContent = item.title;
+                    main.appendChild(title);
+
+                    if (item.sub) {
+                        const sub = document.createElement('span');
+                        sub.className = 'cmd-item-sub';
+                        sub.textContent = item.sub;
+                        main.appendChild(sub);
+                    }
+
+                    const meta = document.createElement('span');
+                    meta.className = 'cmd-item-meta';
+                    meta.textContent = item.meta;
+
+                    btn.appendChild(main);
+                    btn.appendChild(meta);
+
+                    btn.addEventListener('mouseenter', () => updateSelection(idx));
+                    btn.addEventListener('click', () => item.run());
+
+                    resultsEl.appendChild(btn);
+                });
+            });
+        }
+
+        async function openPalette() {
+            previousFocus = document.activeElement;
+            backdrop.hidden = false;
+            document.body.style.overflow = 'hidden';
+            input.value = '';
+            input.setAttribute('placeholder', translations[currentLang].cmdPlaceholder);
+            renderResults();
+            input.focus();
+            await loadPosts();
+            if (!backdrop.hidden) {
+                renderResults();
+            }
+        }
+
+        function closePalette() {
+            if (backdrop.hidden) return;
+            backdrop.hidden = true;
+            document.body.style.overflow = '';
+            if (previousFocus && typeof previousFocus.focus === 'function') {
+                previousFocus.focus();
+            }
+        }
+
+        if (trigger) {
+            trigger.addEventListener('click', () => openPalette());
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => closePalette());
+        }
+
+        backdrop.addEventListener('click', (event) => {
+            if (event.target === backdrop) closePalette();
+        });
+
+        input.addEventListener('input', () => renderResults());
+
+        input.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                updateSelection(selectedIndex + 1);
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                updateSelection(selectedIndex - 1);
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                const current = flatItems[selectedIndex];
+                if (current) current.run();
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                closePalette();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                if (backdrop.hidden) openPalette();
+                else closePalette();
+            } else if (event.key === 'Escape' && !backdrop.hidden) {
+                event.preventDefault();
+                closePalette();
+            }
+        });
+    }
+
     function setupFooterYear() {
         const yearEl = document.getElementById('year');
         if (yearEl) {
@@ -491,6 +830,7 @@
         setupCodeCopyButtons();
         setupCodeTabs();
         setupReadingProgress();
+        setupCommandPalette();
         setupFooterYear();
     });
 })();

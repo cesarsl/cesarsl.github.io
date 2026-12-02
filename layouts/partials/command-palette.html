@@ -1,0 +1,32 @@
+<div id="cmd-palette" class="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette" data-i18n-aria="cmdDialogAria">
+        <div class="cmd-input-row">
+            <svg class="cmd-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+                type="search"
+                id="cmd-input"
+                class="cmd-input"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                placeholder="Search posts or run a command..."
+                aria-autocomplete="list"
+                aria-controls="cmd-results"
+            >
+            <button type="button" class="cmd-esc-btn" id="cmd-close" aria-label="Close" data-i18n-aria="cmdClose">
+                <kbd>Esc</kbd>
+            </button>
+        </div>
+
+        <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Results"></div>
+
+        <div class="cmd-footer" aria-hidden="true">
+            <span class="cmd-hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd> <span data-i18n="cmdNavigate">Navigate</span></span>
+            <span class="cmd-hint"><kbd>&crarr;</kbd> <span data-i18n="cmdSelect">Open</span></span>
+            <span class="cmd-hint"><kbd>Esc</kbd> <span data-i18n="cmdClose">Close</span></span>
+        </div>
+    </div>
+</div>

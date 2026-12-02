@@ -1,0 +1,15 @@
+{{- $items := slice -}}
+{{- range (where .Site.RegularPages "Section" "blog").ByDate.Reverse -}}
+    {{- $postLang := lower (.Params.lang | default "en") -}}
+    {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
+    {{- $dateStr := partial "format-date.html" (dict "date" .Date "lang" $langCode) -}}
+    {{- $items = $items | append (dict
+        "title" .Title
+        "description" (.Description | default .Summary | plainify | htmlUnescape)
+        "url" .RelPermalink
+        "lang" $langCode
+        "date" $dateStr
+        "tags" (.Params.tags | default slice)
+    ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

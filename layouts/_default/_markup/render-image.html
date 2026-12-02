@@ -1,0 +1,59 @@
+{{- $dest := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $res := .Page.Resources.GetMatch $dest -}}
+{{- if not $res -}}
+    {{- $res = resources.Get (strings.TrimPrefix "/" $dest) -}}
+{{- end -}}
+{{- $isRaster := false -}}
+{{- if $res -}}
+    {{- $sub := $res.MediaType.SubType -}}
+    {{- if in (slice "jpeg" "jpg" "png" "webp" "tiff" "bmp") $sub -}}
+        {{- $isRaster = true -}}
+    {{- end -}}
+{{- end -}}
+{{- if $title -}}<figure class="prose-figure">{{- end -}}
+{{- if and $res $isRaster -}}
+    {{- $origW := $res.Width -}}
+    {{- $origH := $res.Height -}}
+    {{- $widths := slice 480 760 1200 -}}
+    {{- $srcset := slice -}}
+    {{- range $widths -}}
+        {{- if le . $origW -}}
+            {{- $resized := $res.Resize (printf "%dx webp q85" .) -}}
+            {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $resized.Width) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if eq (len $srcset) 0 -}}
+        {{- $webp := $res.Resize (printf "%dx webp q85" $origW) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $webp.RelPermalink $webp.Width) -}}
+    {{- end -}}
+    {{- $fallback := $res -}}
+    {{- if gt $origW 1200 -}}
+        {{- $fallback = $res.Resize "1200x q85" -}}
+    {{- end -}}
+    <picture>
+        <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 760px) 100vw, 740px">
+        <img
+            src="{{ $fallback.RelPermalink }}"
+            alt="{{ $alt }}"
+            {{- with $title }} title="{{ . }}"{{ end }}
+            width="{{ $fallback.Width }}"
+            height="{{ $fallback.Height }}"
+            loading="lazy"
+            decoding="async"
+        >
+    </picture>
+{{- else -}}
+    <img
+        src="{{ if $res }}{{ $res.RelPermalink }}{{ else }}{{ $dest | safeURL }}{{ end }}"
+        alt="{{ $alt }}"
+        {{- with $title }} title="{{ . }}"{{ end }}
+        loading="lazy"
+        decoding="async"
+    >
+{{- end -}}
+{{- if $title -}}
+    <figcaption class="prose-figcaption">{{ $title }}</figcaption>
+</figure>
+{{- end -}}
