@@ -4,7 +4,7 @@ Personal landing page and blog for César Souza Liedke, built with [Hugo](https:
 
 ## Features
 
-- **Zero external requests:** Self-hosted `Inter` (variable WOFF2) and `Hack` (monospace WOFF2) fonts, minified and fingerprinted CSS/JS via Hugo Pipes.
+- **Zero external requests:** Self-hosted `Inter` (variable WOFF2) and `Hack` (monospace WOFF2) fonts, inlined minified CSS and fingerprinted deferred JS via Hugo Pipes.
 - **Dark & light themes:** Follows `prefers-color-scheme` with a manual toggle persisted in `localStorage` and dual Chroma syntax highlighting.
 - **Bilingual UI (`PT` / `EN`):** Auto-detects browser language with manual switching, plus per-post `EN` / `PT` language filtering on `/blog/`.
 - **Blog essentials:** Markdown Page Bundles, dated `/blog/YYYY/MM/<slug>/` permalinks, tags, RSS (`/blog/index.xml`), sitemap, Open Graph / Twitter metadata, and JSON-LD structured data.

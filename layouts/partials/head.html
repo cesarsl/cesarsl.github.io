@@ -2,7 +2,7 @@
 {{- $pageDesc := .Description | default .Summary | default .Site.Params.description | plainify | htmlUnescape | truncate 180 -}}
 {{- $ogImagePath := .Params.ogImage | default .Site.Params.ogImage -}}
 {{- $ogImage := $ogImagePath | absURL -}}
-{{- $mainCSS := resources.Get "styles/main.css" | minify | fingerprint -}}
+{{- $mainCSS := resources.Get "styles/main.css" | minify -}}
 {{- $mainJS := resources.Get "scripts/main.js" | minify | fingerprint -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,10 +66,10 @@
     })();
 </script>
 
-<!-- Fingerprinted Styles & Scripts (Hugo Pipes) -->
-<link rel="stylesheet" href="{{ $mainCSS.RelPermalink }}" integrity="{{ $mainCSS.Data.Integrity }}" crossorigin="anonymous">
+<!-- Inlined Minified CSS & Fingerprinted Deferred JS (Hugo Pipes) -->
+<style>{{ $mainCSS.Content | safeCSS }}</style>
 {{- if not .IsHome }}
-{{- $syntaxCSS := resources.Get "styles/syntax.css" | minify | fingerprint -}}
-<link rel="stylesheet" href="{{ $syntaxCSS.RelPermalink }}" integrity="{{ $syntaxCSS.Data.Integrity }}" crossorigin="anonymous">
+{{- $syntaxCSS := resources.Get "styles/syntax.css" | minify -}}
+<style>{{ $syntaxCSS.Content | safeCSS }}</style>
 {{- end }}
 <script src="{{ $mainJS.RelPermalink }}" integrity="{{ $mainJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
