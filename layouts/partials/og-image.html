@@ -5,52 +5,123 @@
 -}}
 {{- if .Params.ogImage -}}
     {{- $result = dict "url" (.Params.ogImage | absURL) "width" 0 "height" 0 -}}
-{{- else if and .IsPage (eq .Section "blog") -}}
+{{- else if not .IsHome -}}
     {{- $base := resources.Get "og/template.png" -}}
     {{- $fontBold := resources.Get "og/Inter-Bold.ttf" -}}
     {{- $fontMed := resources.Get "og/Inter-Medium.ttf" -}}
     {{- if and $base $fontBold $fontMed -}}
-        {{- $postLang := lower (.Params.lang | default "en") -}}
-        {{- $langCode := cond (hasPrefix $postLang "pt") "PT" "EN" -}}
-        {{- $dateStr := partial "format-date.html" (dict "date" .Date "lang" $postLang "style" "compact") -}}
-        {{- $meta := printf "%s  ·  %d MIN  ·  %s" (upper $dateStr) .ReadingTime $langCode -}}
-        {{- $titleSize := cond (gt (len .Title) 54) 48 56 -}}
-        {{- $optsMeta := dict
-            "color" "#08FF77"
-            "size" 22
-            "linespacing" 8
-            "x" 84
-            "y" 86
-            "font" $fontMed
-        -}}
-        {{- $optsTitle := dict
-            "color" "#F5F5F5"
-            "size" $titleSize
-            "linespacing" 14
-            "x" 84
-            "y" 146
-            "font" $fontBold
-        -}}
-        {{- $img := $base | images.Filter (images.Text $meta $optsMeta) (images.Text .Title $optsTitle) -}}
-        {{- with .Params.tags -}}
-            {{- $tagSlice := slice -}}
-            {{- range first 4 . -}}
-                {{- $tagSlice = $tagSlice | append (printf "#%s" .) -}}
+        {{- $eyebrow := "" -}}
+        {{- $title := .Title -}}
+        {{- $titleSize := 62 -}}
+        {{- $subtitle := "" -}}
+        {{- $footerMeta := "" -}}
+        {{- $pathLabel := "/blog" -}}
+        {{- $domainX := 905 -}}
+        {{- $pathX := 1062 -}}
+        {{- $slug := "" -}}
+
+        {{- if and .IsPage (eq .Section "blog") -}}
+            {{- $postLang := lower (.Params.lang | default "en") -}}
+            {{- $langCode := cond (hasPrefix $postLang "pt") "PT" "EN" -}}
+            {{- $dateStr := partial "format-date.html" (dict "date" .Date "lang" $postLang "style" "compact") -}}
+            {{- $eyebrow = printf "%s  ·  %d MIN  ·  %s" (upper $dateStr) .ReadingTime $langCode -}}
+            {{- $titleSize = cond (gt (len .Title) 54) 48 56 -}}
+            {{- with .Params.tags -}}
+                {{- $tagSlice := slice -}}
+                {{- range first 4 . -}}
+                    {{- $tagSlice = $tagSlice | append (printf "#%s" .) -}}
+                {{- end -}}
+                {{- $footerMeta = delimit $tagSlice "   " -}}
             {{- end -}}
-            {{- $tagsStr := delimit $tagSlice "   " -}}
-            {{- $optsTags := dict
-                "color" "#A1A1AA"
+            {{- $slug = .Slug | default .File.ContentBaseName | urlize -}}
+        {{- else if eq .Layout "about" -}}
+            {{- $eyebrow = "FULL STACK ENGINEER & UX DESIGNER  ·  RS, BRAZIL" -}}
+            {{- $title = "About" -}}
+            {{- $subtitle = "20+ years bridging full stack engineering, UX design,\nand information architecture across SAP, Neoway,\nDescomplica, Globo, and Terra." -}}
+            {{- $footerMeta = "Backend & Cloud   ·   Frontend & Design Systems   ·   UX & HCI" -}}
+            {{- $pathLabel = "/about" -}}
+            {{- $domainX = 891 -}}
+            {{- $pathX = 1048 -}}
+            {{- $slug = "page-about" -}}
+        {{- else if and .IsSection (eq .Section "blog") -}}
+            {{- $eyebrow = "WRITING  ·  EN & PT-BR" -}}
+            {{- $title = "Blog" -}}
+            {{- $subtitle = "Notes on full stack engineering, UX design,\nphilosophy, and other fun things." -}}
+            {{- $footerMeta = "Engineering   ·   UX Design   ·   Philosophy" -}}
+            {{- $pathLabel = "/blog" -}}
+            {{- $slug = "page-blog" -}}
+        {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+            {{- $eyebrow = cond (eq .Kind "term") "TAGGED POSTS" "BLOG TOPICS" -}}
+            {{- $title = cond (eq .Kind "term") (printf "#%s" (lower .Title)) "Tags" -}}
+            {{- $subtitle = cond (eq .Kind "term") (printf "Articles tagged #%s on cesarsl.com.br." (lower .Title)) "Browse articles by topic across engineering,\nUX design, and philosophy." -}}
+            {{- $pathLabel = "/tags" -}}
+            {{- $slug = cond (eq .Kind "term") (printf "tag-%s" (.Title | urlize)) "page-tags" -}}
+        {{- end -}}
+
+        {{- if $slug -}}
+            {{- $optsEyebrow := dict
+                "color" "#08FF77"
                 "size" 22
                 "linespacing" 8
                 "x" 84
-                "y" 428
+                "y" 86
                 "font" $fontMed
             -}}
-            {{- $img = $img | images.Filter (images.Text $tagsStr $optsTags) -}}
+            {{- $optsTitle := dict
+                "color" "#F5F5F5"
+                "size" $titleSize
+                "linespacing" 14
+                "x" 84
+                "y" 146
+                "font" $fontBold
+            -}}
+            {{- $optsDomain := dict
+                "color" "#A1A1AA"
+                "size" 22
+                "linespacing" 8
+                "x" $domainX
+                "y" 543
+                "font" $fontMed
+            -}}
+            {{- $optsPath := dict
+                "color" "#08FF77"
+                "size" 22
+                "linespacing" 8
+                "x" $pathX
+                "y" 543
+                "font" $fontMed
+            -}}
+            {{- $img := $base | images.Filter
+                (images.Text $eyebrow $optsEyebrow)
+                (images.Text $title $optsTitle)
+                (images.Text "cesarsl.com.br" $optsDomain)
+                (images.Text $pathLabel $optsPath)
+            -}}
+            {{- if $subtitle -}}
+                {{- $optsSub := dict
+                    "color" "#C4C4C8"
+                    "size" 27
+                    "linespacing" 13
+                    "x" 84
+                    "y" 242
+                    "font" $fontMed
+                -}}
+                {{- $img = $img | images.Filter (images.Text $subtitle $optsSub) -}}
+            {{- end -}}
+            {{- if $footerMeta -}}
+                {{- $optsFooter := dict
+                    "color" "#A1A1AA"
+                    "size" 21
+                    "linespacing" 8
+                    "x" 84
+                    "y" 428
+                    "font" $fontMed
+                -}}
+                {{- $img = $img | images.Filter (images.Text $footerMeta $optsFooter) -}}
+            {{- end -}}
+            {{- $img = $img | resources.Copy (printf "images/og/%s.png" $slug) | fingerprint -}}
+            {{- $result = dict "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
         {{- end -}}
-        {{- $slug := .Slug | default .File.ContentBaseName | urlize -}}
-        {{- $img = $img | resources.Copy (printf "images/og/%s.png" $slug) | fingerprint -}}
-        {{- $result = dict "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
     {{- end -}}
 {{- end -}}
 {{- return $result -}}
