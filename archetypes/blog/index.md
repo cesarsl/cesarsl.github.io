@@ -6,8 +6,10 @@ slug: "{{ $slug }}"
 description: ""
 date: {{ .Date }}
 lang: "en"
+translation: ""
 tags: []
 draft: true
+toc: false
 ---
 
 Write your post here...
