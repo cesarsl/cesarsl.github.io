@@ -315,6 +315,18 @@
             const codeEl = block.querySelector('pre code');
             if (!codeEl) return;
 
+            const toolbar = document.createElement('div');
+            toolbar.className = 'code-toolbar';
+
+            const lang = codeEl.getAttribute('data-lang');
+            const insideTabs = Boolean(block.closest('.code-tabs'));
+            if (lang && !insideTabs) {
+                const langLabel = document.createElement('span');
+                langLabel.className = 'code-lang';
+                langLabel.textContent = lang;
+                toolbar.appendChild(langLabel);
+            }
+
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'code-copy-btn';
@@ -337,7 +349,49 @@
                 }
             });
 
-            block.appendChild(btn);
+            toolbar.appendChild(btn);
+            block.appendChild(toolbar);
+        });
+    }
+
+    function setupCodeTabs() {
+        const groups = document.querySelectorAll('.code-tabs');
+        if (!groups.length) return;
+
+        groups.forEach((group) => {
+            const buttons = Array.from(group.querySelectorAll('.code-tab-btn'));
+            const panels = Array.from(group.querySelectorAll('.code-tab-panel'));
+            if (!buttons.length || !panels.length) return;
+
+            const activate = (index, focus = false) => {
+                buttons.forEach((btn, i) => {
+                    const active = i === index;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                    btn.setAttribute('tabindex', active ? '0' : '-1');
+                    if (active && focus) btn.focus();
+                });
+
+                panels.forEach((panel, i) => {
+                    panel.hidden = i !== index;
+                });
+            };
+
+            buttons.forEach((btn, index) => {
+                btn.addEventListener('click', () => activate(index, false));
+                btn.addEventListener('keydown', (event) => {
+                    let next = null;
+                    if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+                    else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+                    else if (event.key === 'Home') next = 0;
+                    else if (event.key === 'End') next = buttons.length - 1;
+
+                    if (next !== null) {
+                        event.preventDefault();
+                        activate(next, true);
+                    }
+                });
+            });
         });
     }
 
@@ -423,6 +477,7 @@
         setupCopyButton();
         setupBlogFilters();
         setupCodeCopyButtons();
+        setupCodeTabs();
         setupReadingProgress();
         setupFooterYear();
     });

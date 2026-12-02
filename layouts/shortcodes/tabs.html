@@ -1,0 +1,32 @@
+{{- $noop := .Inner -}}
+{{- $groupId := printf "tabs-%d" .Ordinal -}}
+{{- $tabs := .Store.Get "tabs" -}}
+{{- if $tabs -}}
+<div class="code-tabs" data-tabs-group="{{ $groupId }}">
+    <div class="code-tabs-bar" role="tablist" aria-label="Code examples">
+        {{- range $i, $t := $tabs -}}
+        {{- $active := eq $i 0 -}}
+        <button
+            type="button"
+            class="code-tab-btn{{ if $active }} is-active{{ end }}"
+            role="tab"
+            id="{{ $groupId }}-tab-{{ $i }}"
+            aria-controls="{{ $groupId }}-panel-{{ $i }}"
+            aria-selected="{{ if $active }}true{{ else }}false{{ end }}"
+            tabindex="{{ if $active }}0{{ else }}-1{{ end }}"
+            data-tab-index="{{ $i }}"
+        >{{ $t.label }}</button>
+        {{- end -}}
+    </div>
+    {{- range $i, $t := $tabs -}}
+    {{- $active := eq $i 0 -}}
+    <div
+        class="code-tab-panel"
+        role="tabpanel"
+        id="{{ $groupId }}-panel-{{ $i }}"
+        aria-labelledby="{{ $groupId }}-tab-{{ $i }}"
+        {{ if not $active }}hidden{{ end }}
+    >{{ $t.content }}</div>
+    {{- end -}}
+</div>
+{{- end -}}

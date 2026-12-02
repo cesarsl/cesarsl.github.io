@@ -1275,10 +1275,27 @@ body {
     padding: 0;
 }
 
-.code-copy-btn {
+.code-toolbar {
     position: absolute;
     top: 10px;
     right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.code-lang {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+.code-copy-btn {
     appearance: none;
     padding: 5px 10px;
     background: var(--surface-elevated);
@@ -1314,6 +1331,65 @@ body {
     outline: 2px solid var(--accent-text);
     outline-offset: 2px;
     opacity: 1;
+}
+
+/* Reusable Tabbed Code Switcher */
+.prose .code-tabs {
+    margin: 1.6em 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    overflow: hidden;
+}
+
+.code-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.code-tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.code-tab-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+.code-tab-btn.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+}
+
+.code-tab-btn:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+}
+
+.code-tab-panel .highlight {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 /* Prev / Next article nav */
