@@ -5,7 +5,7 @@ description: "Why I moved this site to Hugo for zero-dependency static builds, d
 date: 2026-12-01T12:00:00-03:00
 lang: "en"
 tags: ["hugo", "web", "ux"]
-draft: false
+draft: true
 ---
 
 *(Sample starter post — edit or delete this folder under `content/blog/` whenever you're ready to publish your first article.)*
