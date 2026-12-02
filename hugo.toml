@@ -11,10 +11,10 @@ summaryLength = 35
   github = "https://github.com/cesarsl"
   linkedin = "https://www.linkedin.com/in/cesarliedke/"
   twitter = "@cesarsl"
-  description = "Bridging full stack engineering and UX design to craft fast, clear, and thoughtful digital products. Get in touch via email, GitHub, or LinkedIn."
-  ogImage = "/images/social/banner.png?v=2"
-  ogImageWidth = 1024
-  ogImageHeight = 538
+  description = "Full stack engineering and UX design for fast, clear, thoughtful digital products. Connect via email, GitHub, or LinkedIn."
+  ogImage = "/images/social/banner.png?v=3"
+  ogImageWidth = 1200
+  ogImageHeight = 630
 
 [taxonomies]
   tag = "tags"

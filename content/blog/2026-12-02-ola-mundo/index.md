@@ -1,7 +1,7 @@
 ---
 title: "Olá, Mundo!"
 slug: "ola-mundo"
-description: "Primeiro post em português no site renovado: um espaço para notas sobre engenharia full stack, UX design, filosofia e outras coisas legais."
+description: "Primeiro post em português: notas sobre engenharia full stack, UX design, filosofia e outras coisas legais."
 date: 2026-12-02T10:58:00-03:00
 lang: "pt"
 translation: "/blog/2026/12/hello-world/"

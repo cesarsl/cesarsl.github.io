@@ -46,7 +46,7 @@
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             description:
-                'Bridging full stack engineering and UX design to craft fast, clear, and thoughtful digital products. Get in touch via email, GitHub, or LinkedIn.',
+                'Full stack engineering and UX design for fast, clear, thoughtful digital products. Connect via email, GitHub, or LinkedIn.',
             skipLink: 'Skip to main content',
             primaryNav: 'Primary navigation',
             langGroup: 'Select language',
