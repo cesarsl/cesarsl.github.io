@@ -1,7 +1,7 @@
 ---
 title: "Olá, Mundo!"
 slug: "ola-mundo"
-description: "Primeiro post em português no site renovado — um espaço para notas sobre engenharia full stack, UX design, filosofia e outras coisas legais."
+description: "Primeiro post em português no site renovado: um espaço para notas sobre engenharia full stack, UX design, filosofia e outras coisas legais."
 date: 2026-12-02T10:58:00-03:00
 lang: "pt"
 tags: ["meta", "web"]
@@ -51,6 +51,6 @@ printf 'Olá, %s!\n' "${1:-Mundo}"
 {{< /tabs >}}
 
 > [!NOTE]
-> Existe algo atemporal em um *"Olá, Mundo!"* — é a menor ponte possível entre uma ideia na cabeça e algo real na tela.
+> Existe algo atemporal em um *"Olá, Mundo!"*. É a menor ponte possível entre uma ideia na cabeça e algo real na tela.
 
-Mais textos em breve — em português e em inglês. Valeu pela visita!
+Mais textos em breve, em português e em inglês. Valeu pela visita!

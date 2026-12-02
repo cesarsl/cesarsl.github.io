@@ -8,15 +8,15 @@ tags: ["hugo", "web", "ux"]
 draft: true
 ---
 
-*(Sample starter post — edit or delete this folder under `content/blog/` whenever you're ready to publish your first article.)*
+*(Sample starter post: edit or delete this folder under `content/blog/` whenever you're ready to publish your first article.)*
 
 Personal sites work best when publishing has almost zero friction. When adding a post requires upgrading dozens of JavaScript packages or fighting a fragile build pipeline, writing tends to stall.
 
 That is why this site runs on **Hugo** deployed via **GitHub Actions** to GitHub Pages:
 
-- **Single binary, zero runtime dependencies** — builds the entire site in milliseconds.
-- **Plain Markdown Page Bundles** — write in `content/blog/YYYY-MM-DD-slug/index.md` with post images right alongside it, commit, and push.
-- **Shared visual identity** — the landing card, blog listing, and articles all reuse the same dark/light CSS tokens and `#08FF77` emerald accent.
+- **Single binary, zero runtime dependencies:** builds the entire site in milliseconds.
+- **Plain Markdown Page Bundles:** write in `content/blog/YYYY-MM-DD-slug/index.md` with post images right alongside it, commit, and push.
+- **Shared visual identity:** the landing card, blog listing, and articles all reuse the same dark/light CSS tokens and `#08FF77` emerald accent.
 
 ## Creating a New Post
 

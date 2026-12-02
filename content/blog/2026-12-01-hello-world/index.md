@@ -1,7 +1,7 @@
 ---
 title: "Hello, World!"
 slug: "hello-world"
-description: "First post on the refreshed site — a small space for notes on full stack engineering, UX design, philosophy, and other fun things."
+description: "First post on the refreshed site: a small space for notes on full stack engineering, UX design, philosophy, and other fun things."
 date: 2026-12-01T23:31:00-03:00
 lang: "en"
 tags: ["meta", "web"]
@@ -51,6 +51,6 @@ printf 'Hello, %s!\n' "${1:-World}"
 {{< /tabs >}}
 
 > [!NOTE]
-> There is something timeless about a *"Hello, World!"* — it's the smallest possible bridge between an idea in your head and something real on screen.
+> There is something timeless about a *"Hello, World!"*. It's the smallest possible bridge between an idea in your head and something real on screen.
 
-More posts coming soon — in English and Portuguese. Thanks for stopping by!
+More posts coming soon, in English and Portuguese. Thanks for stopping by!
