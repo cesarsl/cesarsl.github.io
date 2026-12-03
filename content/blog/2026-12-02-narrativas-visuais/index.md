@@ -1,7 +1,7 @@
 ---
 title: "Narrativas Visuais: Como Uma Única Imagem Conta Uma História"
 slug: "narrativas-visuais"
-description: "Resgatando meu TCC de 2009 sobre semiótica visual: como percepção, contraste, memória e contexto transformam uma única fotografia em narrativa."
+description: "Revendo meu TCC de 2009 sobre semiótica visual: como percepção, contraste, memória e contexto transformam uma única fotografia em narrativa."
 date: 2026-12-02T19:51:33-03:00
 lang: "pt"
 translation: "/blog/2026/12/visual-narratives/"
@@ -16,7 +16,7 @@ sitemap:
 ---
 
 > [!NOTE]
-> Este texto condensa o meu Trabalho de Conclusão de Curso em Comunicação Social na Unisinos em 2009 (*Narrativas Visuais: uma análise do discurso narrativo nas fotografias publicitárias*), revisitado anos depois com o olhar de quem trabalha entre UX design e engenharia de software. A monografia original abria com uma frase de Carl Sagan: *"Ainda está escuro lá fora."*
+> Este texto resume o meu Trabalho de Conclusão de Curso em Comunicação Social na Unisinos (2009): *Narrativas Visuais: uma análise do discurso narrativo nas fotografias publicitárias*.
 
 Normalmente pensamos em história como algo que se desenrola no tempo: frases numa página, cenas num filme, quadros numa história em quadrinhos. Uma única fotografia, pelo contrário, é congelada. Nada se move, não há diálogo e apenas uma fração de segundo cabe dentro das quatro bordas do enquadramento.
 
@@ -65,9 +65,9 @@ Grande e pequeno só existem por comparação. Na fotografia, o contraste de esc
 
 ### Atenção central e periférica na prática
 
-Observe a fotografia abaixo. Em um primeiro momento, a atenção central fixa-se no cálice com leite, nos morangos e no ralador metálico. Só um instante depois a atenção periférica percebe o canto de uma bandeja branca de isopor invadindo a borda inferior, quebrando o equilíbrio visual do quadro.
+Observe a fotografia abaixo. Em um primeiro momento, a atenção central fixa-se nos dois cogumelos inclinados no centro, puxada pelas lamelas escuras e pelos caules claros. Só um instante depois a atenção periférica percebe o terceiro cogumelo cortado na borda esquerda (e as formas desfocadas entrando pela direita), quebrando a simetria do quadro e sugerindo o que continua fora dele.
 
-![Cálice com leite, morangos e ralador metálico sobre papel branco amassado, com a borda de uma bandeja de isopor surgindo na parte inferior](/images/blog/visual-narratives/photo_06.jpg "Leite e morangos: a atenção central fixa-se no cálice e no ralador, enquanto a bandeja na borda inferior dispara a atenção periférica. Foto do autor.")
+![Close de dois cogumelos silvestres inclinados no centro do quadro, com um terceiro cogumelo cortado na borda esquerda](/images/blog/visual-narratives/photo_06.jpg "A atenção central fixa-se nos dois cogumelos no meio, enquanto o cogumelo cortado na borda esquerda chama a atenção periférica. Foto do autor.")
 
 Juntos, esses mecanismos formam o primeiro nível de leitura. Eles indicam *onde* o olhar pousa primeiro e *o que* pertence ao mesmo grupo.
 
@@ -75,7 +75,7 @@ Juntos, esses mecanismos formam o primeiro nível de leitura. Eles indicam *onde
 
 A sintaxe visual sozinha entrega apenas formas e luz. A narrativa começa de verdade quando entra um observador humano com memória, repertório e imaginação.
 
-Roland Barthes escreveu que uma boa fotografia anima o espectador e é animada por ele. Ele deu a essa faísca individual o nome de **punctum**: um detalhe que parece saltar da foto e levar o observador para além do enquadramento. O detalhe decisivo é que o *punctum* não está impresso na fotografia; ele existe em quem olha, disparado quando algo na imagem ecoa experiências já vividas.
+Roland Barthes escreveu que uma boa fotografia anima o espectador e é animada por ele. Ele chamou esse ponto de contato de **punctum**: um detalhe que parece saltar da foto e levar o observador para além do enquadramento. O detalhe decisivo é que o *punctum* não está impresso na fotografia; ele existe em quem olha, disparado quando algo na imagem ecoa experiências já vividas.
 
 Esse efeito acontece porque fotografar é sempre um ato de **enquadrar**. Escolher o que fica dentro do quadro cria automaticamente um **extracampo** (o que Barthes chama de *campo cego* e Vilches descreve como um espaço "ausente-presente"). Fisicamente, o que está fora das quatro bordas não aparece. Cognitivamente, a mente sente essa ausência e trabalha para preenchê-la.
 
@@ -115,7 +115,7 @@ Nada na fotografia mostra literalmente um navio petroleiro, uma praia ou uma cri
 
 ## 5. Olhando de volta a partir de UX e engenharia
 
-Relendo um TCC de Comunicação de 2009 depois de anos trabalhando com arquitetura de informação, UX design, design systems e engenharia full stack, o que mais chama atenção é o quanto a mecânica humana por trás de tudo continua a mesma.
+Voltando a este TCC depois de anos trabalhando com UX, design systems e engenharia, o que mais me chama a atenção é o quanto a mecânica por trás de tudo continua a mesma.
 
 - **Hierarquia visual continua começando na percepção.** Cada tela que colocamos no ar depende da mesma separação figura/fundo, contraste tonal, equilíbrio e bordas visuais que Dondis e Aumont descreviam para fotografia e pintura. Quando uma interface cansa, quase sempre é porque vários elementos estão disputando a atenção central ao mesmo tempo.
 - **Usuários sempre chegam com seu próprio extracampo.** Boris Kossoy lembrava que ninguém olha uma fotografia sem carregar imagens mentais prévias. No software acontece a mesma coisa: ninguém abre um produto com a mente em branco. As pessoas preenchem lacunas de interface com expectativas herdadas de todas as outras ferramentas que já usaram.

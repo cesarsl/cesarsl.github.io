@@ -1,7 +1,7 @@
 ---
 title: "Visual Narratives: How a Single Image Tells a Story"
 slug: "visual-narratives"
-description: "Distilling my 2009 thesis on visual semiotics: how perception, contrast, memory, and context turn a single frozen photograph into a narrative."
+description: "Revisiting my 2009 thesis on visual semiotics: how perception, contrast, memory, and context turn a single frozen photograph into a narrative."
 date: 2026-12-02T19:51:33-03:00
 lang: "en"
 translation: "/blog/2026/12/narrativas-visuais/"
@@ -16,7 +16,7 @@ sitemap:
 ---
 
 > [!NOTE]
-> This essay distills my 2009 Communication & Media Studies undergraduate thesis at Unisinos (*Narrativas Visuais: uma análise do discurso narrativo nas fotografias publicitárias*), revisited years later through the lens of UX design and software engineering. The original monograph opened with a line from Carl Sagan: *"It is still dark out there."*
+> This post summarizes my 2009 Communication & Media Studies undergraduate thesis at Unisinos: *Narrativas Visuais: uma análise do discurso narrativo nas fotografias publicitárias*.
 
 We usually think of a story as something that unfolds over time: sentences on a page, scenes in a film, panels in a comic strip. A single photograph, by contrast, is frozen. Nothing moves, no dialogue plays, and only a fraction of a second is captured inside four borders.
 
@@ -65,9 +65,9 @@ Big and small only exist by comparison. In a photograph, scale contrast immediat
 
 ### Central vs. peripheral attention in action
 
-Look at the photograph below. On first glance, central attention locks onto the glass of milk, the strawberries, and the metal grater. Only a moment later does peripheral attention catch the corner of a white styrofoam tray intruding at the bottom edge, breaking the visual balance of the frame.
+Look at the photograph below. Central attention locks immediately onto the two tilted mushrooms in the middle, drawn by the sharp dark gills and pale stems. Only a moment later does peripheral attention catch the third mushroom cropped along the left edge (and the blurred shapes entering from the right), breaking the symmetry of the frame and hinting at what continues outside it.
 
-![Glass of milk, strawberries, and a metal grater on crumpled white tissue, with the corner of a styrofoam tray entering at the bottom edge](/images/blog/visual-narratives/photo_06.jpg "Milk and strawberries: central attention anchors on the glass and grater, while the tray at the bottom edge triggers peripheral attention. Photo by the author.")
+![Close-up of two tilted wild mushrooms in the center of the frame, with a third mushroom cropped along the left border](/images/blog/visual-narratives/photo_06.jpg "Central attention anchors on the two mushrooms in the middle, while the cropped cap on the left edge pulls peripheral attention. Photo by the author.")
 
 Together, these mechanics establish the first level of reading. They tell the eye *where* to look first and *what* belongs together.
 
@@ -75,7 +75,7 @@ Together, these mechanics establish the first level of reading. They tell the ey
 
 Visual syntax alone only gives us raw shapes and light. A narrative begins when a human observer steps in with memory, expectations, and imagination.
 
-Roland Barthes famously wrote that a good photograph animates the spectator, and the spectator animates it in return. He called that personal spark the **punctum**: a detail that seems to leap out of the image and pull the viewer beyond its borders. Crucially, the *punctum* does not live on the photographic paper; it lives in the person looking at it, triggered when something inside the frame connects with lived experience.
+Roland Barthes famously wrote that a good photograph animates the spectator, and the spectator animates it in return. He called that point of contact the **punctum**: a detail that seems to leap out of the image and pull the viewer beyond its borders. Crucially, the *punctum* does not live on the photographic paper; it lives in the person looking at it, triggered when something inside the frame connects with lived experience.
 
 That connection works because every photograph is an act of **framing**. Choosing what to include inside the frame automatically creates an **off-frame space** (what Barthes calls the *blind field* and Vilches describes as an "absent-present" space). Physically, whatever lies outside the four edges is missing. Cognitively, our minds feel its pull and rush to fill it in.
 
@@ -115,7 +115,7 @@ Nothing in the photograph literally *shows* a tanker, a beach, or a child. Yet t
 
 ## 5. Looking Back from UX and Software
 
-Re-reading a 2009 Communication thesis after years working across information architecture, UX design, design systems, and full stack engineering, what stands out most is how little the underlying human mechanics have changed.
+Coming back to this thesis after years working with UX, design systems, and engineering, what stands out most to me is how little the underlying mechanics have changed.
 
 - **Visual hierarchy is still perception first.** Every screen we ship relies on the same figure/ground separation, tonal contrast, balance, and visual edges that Dondis and Aumont described for photography and painting. When an interface feels exhausting, it is usually because everything is competing for central attention at once.
 - **Users always bring their own off-frame context.** Boris Kossoy noted that viewers approach every photograph carrying preconceived mental images. The exact same thing happens in software: users never meet an interface with a blank mind. They fill in missing affordances with expectations borrowed from every other tool they have used before.
