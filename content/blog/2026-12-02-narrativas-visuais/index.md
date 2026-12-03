@@ -5,14 +5,9 @@ description: "Revendo meu TCC de 2009 sobre semiótica visual: como percepção,
 date: 2026-12-02T19:51:33-03:00
 lang: "pt"
 translation: "/blog/2026/12/visual-narratives/"
-previewTags: ["ux", "semiotica", "fotografia", "design"]
+tags: ["ux", "semiotica", "fotografia", "design"]
 draft: false
-unlisted: true
 toc: true
-build:
-  list: never
-sitemap:
-  disable: true
 ---
 
 > [!NOTE]

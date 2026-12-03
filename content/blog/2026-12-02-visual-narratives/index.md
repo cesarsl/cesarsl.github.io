@@ -5,14 +5,9 @@ description: "Revisiting my 2009 thesis on visual semiotics: how perception, con
 date: 2026-12-02T19:51:33-03:00
 lang: "en"
 translation: "/blog/2026/12/narrativas-visuais/"
-previewTags: ["ux", "semiotics", "photography", "design"]
+tags: ["ux", "semiotics", "photography", "design"]
 draft: false
-unlisted: true
 toc: true
-build:
-  list: never
-sitemap:
-  disable: true
 ---
 
 > [!NOTE]
