@@ -5,7 +5,7 @@
 {{- $feedDesc := .description -}}
 {{- $selfURL := .selfURL -}}
 {{- $items := slice -}}
-{{- range $page.RegularPages.ByDate.Reverse -}}
+{{- range where $page.RegularPages.ByDate.Reverse "Params.unlisted" "ne" true -}}
     {{- $pLang := lower (.Params.lang | default "en") -}}
     {{- $pCode := cond (hasPrefix $pLang "pt") "pt" "en" -}}
     {{- if or (eq $targetLang "all") (eq $pCode $targetLang) -}}
@@ -13,7 +13,7 @@
     {{- end -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{{ $feedTitle }}</title>
     <link>{{ $page.Permalink }}</link>
@@ -34,6 +34,7 @@
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       <description>{{ .Description | default .Summary | plainify | htmlUnescape }}</description>
+      <content:encoded>{{ .Content | html }}</content:encoded>
     </item>
     {{- end }}
   </channel>

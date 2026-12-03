@@ -17,7 +17,7 @@
         </p>
     </header>
 
-    {{- $posts := .RegularPages.ByDate.Reverse -}}
+    {{- $posts := where .RegularPages.ByDate.Reverse "Params.unlisted" "ne" true -}}
     {{- if $posts }}
     <div class="post-list reveal reveal-2" id="post-list">
         {{- range $posts }}

@@ -14,12 +14,15 @@
     {{- if eq .Kind "taxonomy" }}
     <div class="post-tags post-tags--page reveal reveal-2">
         {{- range .Data.Terms.ByCount }}
-        <a href="{{ .Page.RelPermalink }}" class="tag-chip tag-chip--link">#{{ .Page.Title }} ({{ .Count }})</a>
+        {{- $visibleCount := len (where .Pages "Params.unlisted" "ne" true) -}}
+        {{- if gt $visibleCount 0 }}
+        <a href="{{ .Page.RelPermalink }}" class="tag-chip tag-chip--link">#{{ .Page.Title }} ({{ $visibleCount }})</a>
+        {{- end }}
         {{- end }}
     </div>
     {{- else }}
     <div class="post-list reveal reveal-2" id="post-list">
-        {{- range .Pages.ByDate.Reverse }}
+        {{- range where .Pages.ByDate.Reverse "Params.unlisted" "ne" true }}
         {{- $postLang := lower (.Params.lang | default "en") -}}
         {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
         <article class="post-card" data-post-lang="{{ $langCode }}">

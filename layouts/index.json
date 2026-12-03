@@ -1,5 +1,5 @@
 {{- $items := slice -}}
-{{- range (where .Site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- range where (where .Site.RegularPages "Section" "blog").ByDate.Reverse "Params.unlisted" "ne" true -}}
     {{- $postLang := lower (.Params.lang | default "en") -}}
     {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
     {{- $dateStr := partial "format-date.html" (dict "date" .Date "lang" $langCode) -}}

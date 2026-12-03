@@ -18,6 +18,10 @@
 
 {{- $postLang := lower (.Params.lang | default "en") -}}
 {{- $isPt := hasPrefix $postLang "pt" -}}
+{{- if and .Params.translation (not .Params.unlisted) }}
+<link rel="alternate" hreflang="{{ if $isPt }}pt-BR{{ else }}en{{ end }}" href="{{ .Permalink }}">
+<link rel="alternate" hreflang="{{ if $isPt }}en{{ else }}pt-BR{{ end }}" href="{{ .Params.translation | absURL }}">
+{{- end }}
 <!-- Open Graph -->
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">

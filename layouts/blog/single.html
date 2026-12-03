@@ -3,7 +3,7 @@
 {{- $langCode := cond (hasPrefix $postLang "pt") "pt" "en" -}}
 {{- $hasToc := and (ne .Params.toc false) (gt (len (findRE "<li" .TableOfContents)) 1) -}}
 {{- $sameLang := slice -}}
-{{- range .CurrentSection.RegularPages.ByDate -}}
+{{- range where .CurrentSection.RegularPages.ByDate "Params.unlisted" "ne" true -}}
     {{- $pLang := lower (.Params.lang | default "en") -}}
     {{- $pCode := cond (hasPrefix $pLang "pt") "pt" "en" -}}
     {{- if eq $pCode $langCode -}}

@@ -723,14 +723,26 @@
 
         function updateSelection(nextIndex) {
             const buttons = resultsEl.querySelectorAll('.cmd-item');
-            if (!buttons.length) return;
+            if (!buttons.length) {
+                input.removeAttribute('aria-activedescendant');
+                return;
+            }
             selectedIndex = (nextIndex + buttons.length) % buttons.length;
+            let activeId = '';
             buttons.forEach((btn, idx) => {
                 const active = idx === selectedIndex;
                 btn.classList.toggle('is-selected', active);
                 btn.setAttribute('aria-selected', String(active));
-                if (active) btn.scrollIntoView({ block: 'nearest' });
+                if (active) {
+                    activeId = btn.id;
+                    btn.scrollIntoView({ block: 'nearest' });
+                }
             });
+            if (activeId) {
+                input.setAttribute('aria-activedescendant', activeId);
+            } else {
+                input.removeAttribute('aria-activedescendant');
+            }
         }
 
         function renderResults() {
@@ -740,6 +752,7 @@
             selectedIndex = 0;
 
             if (!groups.length) {
+                input.removeAttribute('aria-activedescendant');
                 const empty = document.createElement('div');
                 empty.className = 'cmd-empty';
                 empty.textContent = translations[currentLang].cmdNoResults;
@@ -759,6 +772,7 @@
 
                     const btn = document.createElement('button');
                     btn.type = 'button';
+                    btn.id = `cmd-option-${idx}`;
                     btn.className = 'cmd-item' + (idx === 0 ? ' is-selected' : '');
                     btn.setAttribute('role', 'option');
                     btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
@@ -791,11 +805,18 @@
                     resultsEl.appendChild(btn);
                 });
             });
+
+            if (flatItems.length) {
+                input.setAttribute('aria-activedescendant', 'cmd-option-0');
+            } else {
+                input.removeAttribute('aria-activedescendant');
+            }
         }
 
         async function openPalette() {
             previousFocus = document.activeElement;
             backdrop.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
             input.value = '';
             input.setAttribute('placeholder', translations[currentLang].cmdPlaceholder);
@@ -810,6 +831,8 @@
         function closePalette() {
             if (backdrop.hidden) return;
             backdrop.hidden = true;
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
             document.body.style.overflow = '';
             if (previousFocus && typeof previousFocus.focus === 'function') {
                 previousFocus.focus();
@@ -826,6 +849,23 @@
 
         backdrop.addEventListener('click', (event) => {
             if (event.target === backdrop) closePalette();
+        });
+
+        backdrop.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab' || backdrop.hidden) return;
+            const focusables = Array.from(
+                backdrop.querySelectorAll('input:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'),
+            ).filter((node) => node.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         });
 
         input.addEventListener('input', () => renderResults());
