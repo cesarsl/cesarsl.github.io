@@ -1,0 +1,147 @@
+{{ define "main" }}
+<section class="uses-container">
+    <div class="lang-block" data-lang-block="en" lang="en">
+        <header class="about-header reveal reveal-1">
+            <span class="about-eyebrow">Workstation &amp; Tooling &middot; Arch Linux</span>
+            <h1 class="about-title">Uses</h1>
+            <p class="about-lead">
+                The operating system, terminal, editor, and hardware behind my daily work.
+                I prefer fast, composable tools that stay out of the way.
+            </p>
+        </header>
+    </div>
+
+    <div class="lang-block" data-lang-block="pt" lang="pt-BR">
+        <header class="about-header reveal reveal-1">
+            <span class="about-eyebrow">Workstation &amp; Ferramentas &middot; Arch Linux</span>
+            <h1 class="about-title">Setup</h1>
+            <p class="about-lead">
+                O sistema operacional, terminal, editor e hardware que sustentam meu trabalho diário.
+                Prefiro ferramentas rápidas, componíveis e que não atrapalham.
+            </p>
+        </header>
+    </div>
+
+    <section class="about-section reveal reveal-2" aria-label="Interactive workstation terminal">
+        <div class="term-window" id="term-window">
+            <div class="term-bar" aria-hidden="true">
+                <div class="term-dots">
+                    <span class="term-dot term-dot--close"></span>
+                    <span class="term-dot term-dot--min"></span>
+                    <span class="term-dot term-dot--max"></span>
+                </div>
+                <span class="term-title">cesarsl@arch: ~</span>
+                <span class="term-spacer"></span>
+            </div>
+            <div class="term-body" id="term-body">
+                <div class="term-output" id="term-output" aria-live="polite">
+                    <div class="term-entry" id="term-initial-fetch">
+                        <div class="term-cmd" aria-hidden="true">
+                            <span class="term-user">cesarsl@arch</span><span class="term-punct">:</span><span class="term-path">~</span><span class="term-punct">$</span>
+                            <span class="term-exec">fastfetch</span>
+                        </div>
+                        <div class="fetch-grid">
+                            <pre class="fetch-ascii" aria-hidden="true">                  -`
+                 .o+`
+                `ooo/
+               `+oooo:
+              `+oooooo:
+              -+oooooo+:
+            `/:-:++oooo+:
+           `/++++/+++++++:
+          `/++++++++++++++:
+         `/+++ooooooooooooo/`
+        ./ooosssso++osssssso+`
+       .oossssso-````/ossssss+`
+      -osssssso.      :ssssssso.
+     :osssssss/        osssso+++.
+    /ossssssss/        +ssssooo/-
+  `/ossssso+/:-        -:/+osssso+-
+ `+sso+:-`                 `.-/+oso:
+`++:.                           `-/+/
+.`                                 `/</pre>
+                            <div class="fetch-info">
+                                <div class="fetch-host">cesarsl<span class="fetch-at">@</span>arch</div>
+                                <div class="fetch-rule" aria-hidden="true">------------</div>
+                                <dl class="fetch-specs">
+                                    <div class="fetch-row"><dt>OS</dt><dd>Arch Linux x86_64</dd></div>
+                                    <div class="fetch-row"><dt>DE</dt><dd>Xfce 4.20 (X11)</dd></div>
+                                    <div class="fetch-row"><dt>Shell</dt><dd>bash 5.3</dd></div>
+                                    <div class="fetch-row"><dt>Terminal</dt><dd>Ghostty (Hybrid)</dd></div>
+                                    <div class="fetch-row"><dt>Editor</dt><dd>Zed</dd></div>
+                                    <div class="fetch-row"><dt data-i18n="fetchFont">Font</dt><dd>Hack</dd></div>
+                                    <div class="fetch-row"><dt>CPU</dt><dd>AMD Ryzen 7 5700G (16) @ 4.67 GHz</dd></div>
+                                    <div class="fetch-row"><dt>GPU</dt><dd>NVIDIA GeForce RTX 3070</dd></div>
+                                    <div class="fetch-row"><dt data-i18n="fetchMemory">Memory</dt><dd>32 GiB</dd></div>
+                                    <div class="fetch-row"><dt data-i18n="fetchDisplays">Displays</dt><dd>3x 24" ASUS VP249 (1920x1080)</dd></div>
+                                    <div class="fetch-row"><dt>Filesystem</dt><dd>btrfs</dd></div>
+                                </dl>
+                                <div class="fetch-swatches" aria-hidden="true">
+                                    <div class="swatch-row">
+                                        <span class="swatch swatch-0"></span>
+                                        <span class="swatch swatch-1"></span>
+                                        <span class="swatch swatch-2"></span>
+                                        <span class="swatch swatch-3"></span>
+                                        <span class="swatch swatch-4"></span>
+                                        <span class="swatch swatch-5"></span>
+                                        <span class="swatch swatch-6"></span>
+                                        <span class="swatch swatch-7"></span>
+                                    </div>
+                                    <div class="swatch-row">
+                                        <span class="swatch swatch-8"></span>
+                                        <span class="swatch swatch-9"></span>
+                                        <span class="swatch swatch-10"></span>
+                                        <span class="swatch swatch-11"></span>
+                                        <span class="swatch swatch-12"></span>
+                                        <span class="swatch swatch-13"></span>
+                                        <span class="swatch swatch-14"></span>
+                                        <span class="swatch swatch-15"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="term-input-row" id="term-form" autocomplete="off">
+                    <label for="term-input" class="term-prompt">
+                        <span class="term-user">cesarsl@arch</span><span class="term-punct">:</span><span class="term-path">~</span><span class="term-punct">$</span>
+                    </label>
+                    <input
+                        id="term-input"
+                        class="term-input"
+                        type="text"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        autocorrect="off"
+                        placeholder="type 'help' to explore"
+                        data-i18n-placeholder="termPlaceholder"
+                        aria-label="Terminal command input"
+                    >
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="lang-block" data-lang-block="en" lang="en">
+        <section class="about-cta reveal reveal-3" aria-label="Links">
+            <div class="social-row">
+                <a href="/about/" class="social-pill">About me</a>
+                <a href="/blog/" class="social-pill">Read the blog</a>
+                <a href="{{ .Site.Params.github }}" class="social-pill" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="lang-block" data-lang-block="pt" lang="pt-BR">
+        <section class="about-cta reveal reveal-3" aria-label="Links">
+            <div class="social-row">
+                <a href="/about/" class="social-pill">Sobre mim</a>
+                <a href="/blog/" class="social-pill">Ler o blog</a>
+                <a href="{{ .Site.Params.github }}" class="social-pill" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </section>
+    </div>
+</section>
+{{ end }}

@@ -43,6 +43,15 @@
             {{- $domainX = 891 -}}
             {{- $pathX = 1048 -}}
             {{- $slug = "page-about" -}}
+        {{- else if eq .Layout "uses" -}}
+            {{- $eyebrow = "WORKSTATION & TOOLING  ·  ARCH LINUX" -}}
+            {{- $title = "Uses" -}}
+            {{- $subtitle = "Arch Linux, Xfce, Ghostty, Zed, Hack font,\nand the workstation hardware behind my daily work." -}}
+            {{- $footerMeta = "Arch Linux   ·   Ghostty   ·   Zed   ·   Hack" -}}
+            {{- $pathLabel = "/uses" -}}
+            {{- $domainX = 901 -}}
+            {{- $pathX = 1058 -}}
+            {{- $slug = "page-uses" -}}
         {{- else if and .IsSection (eq .Section "blog") -}}
             {{- $eyebrow = "WRITING  ·  EN & PT-BR" -}}
             {{- $title = "Blog" -}}

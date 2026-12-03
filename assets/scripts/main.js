@@ -11,6 +11,7 @@
         'pt-BR': {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             aboutTitle: 'Sobre | César Souza Liedke',
+            usesTitle: 'Setup | César Souza Liedke',
             description:
                 'Unindo engenharia full stack e UX design para criar produtos digitais rápidos, claros e bem resolvidos. Entre em contato por e-mail, GitHub ou LinkedIn.',
             skipLink: 'Ir para o conteúdo principal',
@@ -56,6 +57,12 @@
             cmdGroupActions: 'Ações',
             cmdHome: 'Início',
             cmdAbout: 'Sobre',
+            cmdUses: 'Setup',
+            footerUses: 'Setup',
+            fetchFont: 'Fonte',
+            fetchMemory: 'Memória',
+            fetchDisplays: 'Monitores',
+            termPlaceholder: "digite 'help' para explorar",
             cmdBlog: 'Blog',
             cmdRss: 'Feed RSS (PT)',
             cmdSwitchLang: 'Mudar idioma para English',
@@ -66,6 +73,7 @@
         en: {
             title: 'César Souza Liedke | Full Stack Developer & UX Designer',
             aboutTitle: 'About | César Souza Liedke',
+            usesTitle: 'Uses | César Souza Liedke',
             description:
                 'Full stack engineering and UX design for fast, clear, thoughtful digital products. Connect via email, GitHub, or LinkedIn.',
             skipLink: 'Skip to main content',
@@ -111,6 +119,12 @@
             cmdGroupActions: 'Actions',
             cmdHome: 'Home',
             cmdAbout: 'About',
+            cmdUses: 'Uses',
+            footerUses: 'Uses',
+            fetchFont: 'Font',
+            fetchMemory: 'Memory',
+            fetchDisplays: 'Displays',
+            termPlaceholder: "type 'help' to explore",
             cmdBlog: 'Blog',
             cmdRss: 'RSS Feed (EN)',
             cmdSwitchLang: 'Switch language to Português',
@@ -239,6 +253,8 @@
             }
         } else if (document.querySelector('.about-container') && dict.aboutTitle) {
             document.title = dict.aboutTitle;
+        } else if (document.querySelector('.uses-container') && dict.usesTitle) {
+            document.title = dict.usesTitle;
         }
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -259,6 +275,13 @@
             const key = el.getAttribute('data-i18n-aria');
             if (dict[key]) {
                 el.setAttribute('aria-label', dict[key]);
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key]) {
+                el.setAttribute('placeholder', dict[key]);
             }
         });
 
@@ -603,6 +626,15 @@
                     },
                 },
                 {
+                    title: dict.cmdUses,
+                    sub: '/uses/',
+                    meta: 'Page',
+                    keywords: 'uses setup arch linux xfce ghostty zed hack hardware fastfetch tools',
+                    run: () => {
+                        window.location.href = '/uses/';
+                    },
+                },
+                {
                     title: dict.cmdBlog,
                     sub: '/blog/',
                     meta: 'Page',
@@ -827,6 +859,443 @@
         });
     }
 
+    function setupInteractiveTerminal() {
+        const body = document.getElementById('term-body');
+        const output = document.getElementById('term-output');
+        const form = document.getElementById('term-form');
+        const input = document.getElementById('term-input');
+        const initialFetch = document.getElementById('term-initial-fetch');
+        if (!body || !output || !form || !input) return;
+
+        const fetchTemplate = initialFetch ? initialFetch.querySelector('.fetch-grid')?.cloneNode(true) : null;
+        const history = [];
+        let historyIdx = -1;
+        let quoteIdx = 0;
+
+        const COMMAND_NAMES = [
+            'help',
+            'fastfetch',
+            'whoami',
+            'tools',
+            'ls',
+            'cat',
+            'cd',
+            'contact',
+            'quote',
+            'theme',
+            'lang',
+            'uname',
+            'pwd',
+            'echo',
+            'clear',
+        ];
+
+        const QUOTES = {
+            en: [
+                '"It is still dark out there." - Carl Sagan',
+                '"We suffer more often in imagination than in reality." - Seneca',
+                '"You have power over your mind, not outside events. Realize this, and you will find strength." - Marcus Aurelius',
+                '"Wonder is the beginning of philosophy." - Plato',
+                '"Don\'t Panic." - Douglas Adams, The Hitchhiker\'s Guide to the Galaxy',
+                '"The photograph animates the spectator, and the spectator animates it in return." - Roland Barthes',
+            ],
+            pt: [
+                '"Ainda está escuro lá fora." - Carl Sagan',
+                '"Sofremos mais na imaginação do que na realidade." - Sêneca',
+                '"Você tem poder sobre a sua mente, não sobre eventos externos. Perceba isso e encontrará força." - Marco Aurélio',
+                '"O espanto é o começo da filosofia." - Platão',
+                '"Não entre em pânico." - Douglas Adams, O Guia do Mochileiro das Galáxias',
+                '"A fotografia anima o espectador, e o espectador a anima em retorno." - Roland Barthes',
+            ],
+        };
+
+        const isPt = () => currentLang.toLowerCase().startsWith('pt');
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function createPromptHeader(cmdText) {
+            const row = el('div', 'term-cmd');
+            row.appendChild(el('span', 'term-user', 'cesarsl@arch'));
+            row.appendChild(el('span', 'term-punct', ':'));
+            row.appendChild(el('span', 'term-path', '~'));
+            row.appendChild(el('span', 'term-punct', '$'));
+            row.appendChild(el('span', 'term-exec', cmdText));
+            return row;
+        }
+
+        function appendEntry(cmdText, buildResult) {
+            const entry = el('div', 'term-entry term-entry--cmd');
+            entry.appendChild(createPromptHeader(cmdText));
+            if (buildResult) {
+                const res = el('div', 'term-res');
+                buildResult(res);
+                if (res.childNodes.length) {
+                    entry.appendChild(res);
+                }
+            }
+            output.appendChild(entry);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function addLine(parent, text, variant) {
+            const cls = variant ? `term-line term-line--${variant}` : 'term-line';
+            parent.appendChild(el('div', cls, text));
+        }
+
+        function addLinkRow(parent, label, href, linkText, external) {
+            const row = el('div', 'term-help-row');
+            row.appendChild(el('span', 'term-help-cmd', label));
+            const a = el('a', 'term-link', linkText);
+            a.href = href;
+            if (external) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            }
+            row.appendChild(a);
+            parent.appendChild(row);
+        }
+
+        function runCommand(raw) {
+            const trimmed = raw.trim();
+            if (!trimmed) {
+                appendEntry('', null);
+                return;
+            }
+
+            if (history[history.length - 1] !== trimmed) {
+                history.push(trimmed);
+            }
+            historyIdx = history.length;
+
+            const parts = trimmed.split(/\s+/);
+            const cmd = parts[0].toLowerCase();
+            const args = parts.slice(1);
+            const argStr = args.join(' ');
+            const pt = isPt();
+
+            if (cmd === 'clear') {
+                output.textContent = '';
+                return;
+            }
+
+            if (cmd === 'fastfetch' || cmd === 'neofetch') {
+                appendEntry(trimmed, (res) => {
+                    if (fetchTemplate) {
+                        const clone = fetchTemplate.cloneNode(true);
+                        const dict = translations[currentLang];
+                        clone.querySelectorAll('[data-i18n]').forEach((node) => {
+                            const key = node.getAttribute('data-i18n');
+                            if (dict[key]) node.textContent = dict[key];
+                        });
+                        res.appendChild(clone);
+                    }
+                });
+                return;
+            }
+
+            if (cmd === 'help' || cmd === '?') {
+                const rows = pt
+                    ? [
+                          ['help', 'mostra esta lista de comandos'],
+                          ['fastfetch', 'exibe novamente o resumo do sistema'],
+                          ['whoami', 'resumo curto sobre mim'],
+                          ['tools', 'linguagens, CLI e aplicativos diários'],
+                          ['ls', 'lista arquivos e seções do site'],
+                          ['cat <arq>', 'lê about.md, uses.md ou contact.txt'],
+                          ['cd <dir>', 'navega para about, blog ou ~'],
+                          ['contact', 'e-mail, GitHub e LinkedIn'],
+                          ['quote', 'uma citação de filosofia ou sci-fi'],
+                          ['theme', 'alterna entre tema escuro e claro'],
+                          ['lang', 'alterna entre PT e EN'],
+                          ['clear', 'limpa o terminal (ou Ctrl+L)'],
+                      ]
+                    : [
+                          ['help', 'show this list of commands'],
+                          ['fastfetch', 'replay the Arch Linux system readout'],
+                          ['whoami', 'short bio and location'],
+                          ['tools', 'languages, CLI tools, and daily apps'],
+                          ['ls', 'list files and site sections'],
+                          ['cat <file>', 'read about.md, uses.md, or contact.txt'],
+                          ['cd <dir>', 'navigate to about, blog, or ~'],
+                          ['contact', 'email, GitHub, and LinkedIn links'],
+                          ['quote', 'a quote from philosophy or sci-fi'],
+                          ['theme', 'toggle dark and light mode'],
+                          ['lang', 'switch between EN and PT'],
+                          ['clear', 'clear terminal output (or Ctrl+L)'],
+                      ];
+                appendEntry(trimmed, (res) => {
+                    rows.forEach(([name, desc]) => {
+                        const row = el('div', 'term-help-row');
+                        row.appendChild(el('span', 'term-help-cmd', name));
+                        row.appendChild(el('span', 'term-line', desc));
+                        res.appendChild(row);
+                    });
+                    addLine(
+                        res,
+                        pt ? 'Dica: use Tab para autocompletar e setas para histórico.' : 'Tip: press Tab to autocomplete and Up/Down for history.',
+                        'muted',
+                    );
+                });
+                return;
+            }
+
+            if (cmd === 'whoami') {
+                appendEntry(trimmed, (res) => {
+                    addLine(res, 'César Souza Liedke', 'green');
+                    addLine(
+                        res,
+                        pt
+                            ? 'Engenheiro Full Stack & UX Designer em Sapucaia do Sul, RS, Brasil.'
+                            : 'Full Stack Software Engineer & UX Designer in Sapucaia do Sul, RS, Brazil.',
+                    );
+                    addLine(
+                        res,
+                        pt
+                            ? 'Mais de 20 anos entre UX design, arquitetura de informação e engenharia.'
+                            : '20+ years across UX design, information architecture, and software engineering.',
+                        'muted',
+                    );
+                });
+                return;
+            }
+
+            if (cmd === 'tools' || cmd === 'stack') {
+                appendEntry(trimmed, (res) => {
+                    const items = pt
+                        ? [
+                              ['Linguagens', 'Go, TypeScript, Node.js, Python 3, PHP, Bash'],
+                              ['CLI', 'git, gh, rg (ripgrep), jq, make, hugo'],
+                              ['Infra/Cloud', 'Podman, Docker, kubectl, Terraform, AWS, GCP'],
+                              ['Apps', 'Zed, Ghostty (Hybrid), Chrome, Figma'],
+                          ]
+                        : [
+                              ['Languages', 'Go, TypeScript, Node.js, Python 3, PHP, Bash'],
+                              ['CLI', 'git, gh, rg (ripgrep), jq, make, hugo'],
+                              ['Infra/Cloud', 'Podman, Docker, kubectl, Terraform, AWS, GCP'],
+                              ['Apps', 'Zed, Ghostty (Hybrid), Chrome, Figma'],
+                          ];
+                    items.forEach(([k, v]) => {
+                        const row = el('div', 'term-help-row');
+                        row.appendChild(el('span', 'term-help-cmd', k));
+                        row.appendChild(el('span', 'term-line', v));
+                        res.appendChild(row);
+                    });
+                });
+                return;
+            }
+
+            if (cmd === 'ls' || cmd === 'll') {
+                appendEntry(trimmed, (res) => {
+                    const line = el('div', 'term-line');
+                    const entries = [
+                        { text: 'about.md', cls: 'term-line--cyan' },
+                        { text: 'blog/', cls: 'term-line--blue' },
+                        { text: 'uses.md', cls: 'term-line--cyan' },
+                        { text: 'contact.txt', cls: '' },
+                        { text: 'github@', cls: 'term-line--purple' },
+                        { text: 'linkedin@', cls: 'term-line--purple' },
+                    ];
+                    entries.forEach((item, idx) => {
+                        line.appendChild(el('span', item.cls, item.text));
+                        if (idx < entries.length - 1) line.appendChild(document.createTextNode('   '));
+                    });
+                    res.appendChild(line);
+                });
+                return;
+            }
+
+            if (cmd === 'cat') {
+                const target = (args[0] || '').toLowerCase();
+                appendEntry(trimmed, (res) => {
+                    if (!target) {
+                        addLine(res, pt ? 'uso: cat <about.md | uses.md | contact.txt>' : 'usage: cat <about.md | uses.md | contact.txt>', 'yellow');
+                    } else if (target === 'about.md' || target === 'about') {
+                        addLine(
+                            res,
+                            pt
+                                ? 'Buscando resolver problemas com ciência e tecnologia. Mais de 20 anos entre UX, arquitetura de informação e engenharia full stack.'
+                                : 'Trying to solve problems with science and technology. 20+ years across UX, information architecture, and full stack engineering.',
+                        );
+                        addLinkRow(res, pt ? 'Abrir' : 'Open', '/about/', 'cesarsl.com.br/about/', false);
+                    } else if (target === 'uses.md' || target === 'uses') {
+                        addLine(res, 'Arch Linux + Xfce 4.20 + Ghostty (Hybrid) + Zed + Hack font.');
+                    } else if (target === 'contact.txt' || target === 'contact') {
+                        addLinkRow(res, 'Email', 'mailto:cesarsl@duck.com', 'cesarsl@duck.com', false);
+                        addLinkRow(res, 'GitHub', 'https://github.com/cesarsl', 'github.com/cesarsl', true);
+                        addLinkRow(res, 'LinkedIn', 'https://www.linkedin.com/in/cesarliedke/', 'linkedin.com/in/cesarliedke', true);
+                    } else {
+                        addLine(res, `cat: ${args[0]}: ${pt ? 'Arquivo ou diretório inexistente' : 'No such file or directory'}`, 'red');
+                    }
+                });
+                return;
+            }
+
+            if (cmd === 'contact') {
+                appendEntry(trimmed, (res) => {
+                    addLinkRow(res, 'Email', 'mailto:cesarsl@duck.com', 'cesarsl@duck.com', false);
+                    addLinkRow(res, 'GitHub', 'https://github.com/cesarsl', 'github.com/cesarsl', true);
+                    addLinkRow(res, 'LinkedIn', 'https://www.linkedin.com/in/cesarliedke/', 'linkedin.com/in/cesarliedke', true);
+                });
+                return;
+            }
+
+            if (cmd === 'cd') {
+                const dest = (args[0] || '~').replace(/\/+$/, '').toLowerCase();
+                const routes = {
+                    '~': '/',
+                    '': '/',
+                    '/': '/',
+                    '..': '/',
+                    home: '/',
+                    about: '/about/',
+                    sobre: '/about/',
+                    blog: '/blog/',
+                    uses: '/uses/',
+                    setup: '/uses/',
+                };
+                if (routes[dest]) {
+                    const url = routes[dest];
+                    appendEntry(trimmed, (res) => {
+                        addLine(res, `${pt ? 'Navegando para' : 'Navigating to'} ${url}...`, 'green');
+                    });
+                    if (url !== '/uses/') {
+                        setTimeout(() => {
+                            window.location.href = url;
+                        }, 220);
+                    }
+                } else {
+                    appendEntry(trimmed, (res) => {
+                        addLine(res, `bash: cd: ${args[0]}: ${pt ? 'Arquivo ou diretório inexistente' : 'No such file or directory'}`, 'red');
+                    });
+                }
+                return;
+            }
+
+            if (cmd === 'quote') {
+                const list = pt ? QUOTES.pt : QUOTES.en;
+                const q = list[quoteIdx % list.length];
+                quoteIdx += 1;
+                appendEntry(trimmed, (res) => {
+                    addLine(res, q, 'yellow');
+                });
+                return;
+            }
+
+            if (cmd === 'theme') {
+                const arg = (args[0] || '').toLowerCase();
+                const next = arg === 'light' || arg === 'dark' ? arg : currentTheme === 'dark' ? 'light' : 'dark';
+                applyTheme(next, true);
+                appendEntry(trimmed, (res) => {
+                    addLine(res, `${pt ? 'Tema alterado para' : 'Theme switched to'}: ${next}`, 'green');
+                });
+                return;
+            }
+
+            if (cmd === 'lang') {
+                const arg = (args[0] || '').toLowerCase();
+                const nextLang = arg === 'pt' || arg === 'pt-br' ? 'pt-BR' : arg === 'en' ? 'en' : pt ? 'en' : 'pt-BR';
+                applyLanguage(nextLang, true);
+                const nowPt = nextLang === 'pt-BR';
+                appendEntry(trimmed, (res) => {
+                    addLine(res, nowPt ? 'Idioma alterado para Português (PT).' : 'Language switched to English (EN).', 'green');
+                });
+                return;
+            }
+
+            if (cmd === 'uname') {
+                const full = args.includes('-a');
+                appendEntry(trimmed, (res) => {
+                    addLine(res, full ? 'Linux arch 7.3.6-arch1-1 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux' : 'Linux');
+                });
+                return;
+            }
+
+            if (cmd === 'pwd') {
+                appendEntry(trimmed, (res) => {
+                    addLine(res, '/home/cesarsl/cesarsl.com.br/uses');
+                });
+                return;
+            }
+
+            if (cmd === 'echo') {
+                appendEntry(trimmed, (res) => {
+                    addLine(res, argStr);
+                });
+                return;
+            }
+
+            if (cmd === 'sudo') {
+                appendEntry(trimmed, (res) => {
+                    addLine(res, 'cesarsl is not in the sudoers file. This incident will be reported.', 'red');
+                });
+                return;
+            }
+
+            if (cmd === 'exit') {
+                appendEntry(trimmed, (res) => {
+                    addLine(res, pt ? "Não há para onde sair. Tente 'cd ~' para voltar ao início." : "Nowhere to exit to. Try 'cd ~' to go home.", 'muted');
+                });
+                return;
+            }
+
+            appendEntry(trimmed, (res) => {
+                addLine(
+                    res,
+                    `bash: ${cmd}: ${pt ? "comando não encontrado (digite 'help')" : "command not found (type 'help')"}`,
+                    'red',
+                );
+            });
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const val = input.value;
+            input.value = '';
+            runCommand(val);
+        });
+
+        input.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowUp') {
+                if (!history.length) return;
+                event.preventDefault();
+                historyIdx = Math.max(0, historyIdx - 1);
+                input.value = history[historyIdx] || '';
+            } else if (event.key === 'ArrowDown') {
+                if (!history.length) return;
+                event.preventDefault();
+                historyIdx = Math.min(history.length, historyIdx + 1);
+                input.value = history[historyIdx] || '';
+            } else if (event.key === 'Tab') {
+                event.preventDefault();
+                const current = input.value.trimStart().toLowerCase();
+                if (!current || current.includes(' ')) return;
+                const matches = COMMAND_NAMES.filter((c) => c.startsWith(current));
+                if (matches.length === 1) {
+                    input.value = matches[0];
+                } else if (matches.length > 1) {
+                    appendEntry(current, (res) => {
+                        addLine(res, matches.join('   '), 'muted');
+                    });
+                }
+            } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
+                event.preventDefault();
+                output.textContent = '';
+            }
+        });
+
+        body.addEventListener('click', (event) => {
+            if (event.target.closest('a')) return;
+            const sel = window.getSelection();
+            if (sel && sel.toString().length > 0) return;
+            input.focus();
+        });
+    }
+
     function setupPrintButtons() {
         document.querySelectorAll('[data-print-btn]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -856,6 +1325,7 @@
         setupCodeTabs();
         setupReadingProgress();
         setupCommandPalette();
+        setupInteractiveTerminal();
         setupPrintButtons();
         setupFooterYear();
     });
