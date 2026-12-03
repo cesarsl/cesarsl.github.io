@@ -1,0 +1,68 @@
+#!/bin/sh
+# Validate commit messages against Conventional Commits v1.0.0.
+# Usage: .githooks/commit-msg <commit-msg-file>
+
+set -eu
+
+if [ "$#" -lt 1 ] || [ ! -f "$1" ]; then
+  echo "commit-msg: missing commit message file path" >&2
+  exit 1
+fi
+
+# Strip git verbose diff scissors and comment lines, then trim trailing blank lines.
+cleaned=$(awk '
+  /^# ------------------------ >8 ------------------------$/ { exit }
+  /^#/ { next }
+  { lines[NR] = $0; last = NR }
+  END {
+    while (last > 0 && lines[last] ~ /^[[:space:]]*$/) {
+      last--
+    }
+    for (i = 1; i <= last; i++) {
+      print lines[i]
+    }
+  }
+' "$1")
+
+if [ -z "$cleaned" ]; then
+  echo "commit-msg: commit message is empty." >&2
+  exit 1
+fi
+
+subject=$(printf '%s\n' "$cleaned" | sed -n '1p')
+second_line=$(printf '%s\n' "$cleaned" | sed -n '2p')
+line_count=$(printf '%s\n' "$cleaned" | wc -l | tr -d ' ')
+
+# Allow git-generated merge, revert, and autosquash prefixes.
+case "$subject" in
+  "Merge "* | "Revert \""* | "fixup! "* | "squash! "* | "amend! "*)
+    exit 0
+    ;;
+esac
+
+# Conventional Commits v1.0.0: <type>[optional scope][!]: <description>
+cc_regex='^[a-z][a-z0-9-]*(\([a-zA-Z0-9._/-]+\))?!?: .*[^[:space:]].*$'
+
+if ! printf '%s\n' "$subject" | grep -Eq "$cc_regex"; then
+  cat >&2 <<EOF
+commit-msg: invalid commit subject:
+  $subject
+
+Expected Conventional Commits v1.0.0 format:
+  <type>[optional scope][!]: <description>
+
+Common types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, content, revert
+Examples:
+  feat: add dark mode toggle
+  fix(blog): correct RSS feed date format
+  build(deps)!: upgrade Hugo to 0.171.0
+EOF
+  exit 1
+fi
+
+if [ "$line_count" -ge 2 ] && [ -n "$second_line" ]; then
+  cat >&2 <<EOF
+commit-msg: body must be separated from the subject by a blank line.
+EOF
+  exit 1
+fi

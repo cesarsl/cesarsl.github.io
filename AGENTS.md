@@ -59,3 +59,16 @@ this repo goes in `.trail/learnings/`: commit it with the change, so your
 teammates' agent starts from it. Run `trail check` before you commit or open
 a PR: it flags a change that goes against a learning.
 <!-- trail:end -->
+
+## Commit Convention
+
+All commit messages MUST follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+`<type>[optional scope][!]: <description>` (e.g., `feat: add dark mode`, `fix(blog): correct RSS date`, `build(deps): bump actions/checkout`).
+Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `content`, `revert`.
+If a body is included, separate it from the subject with one blank line.
+
+Enable the local commit-msg hook once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
