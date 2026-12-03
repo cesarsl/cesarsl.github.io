@@ -952,6 +952,17 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
+.unlisted-banner {
+    margin-bottom: 22px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px dashed var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
 .article-title {
     margin: 14px 0 0;
     font-size: clamp(1.75rem, 4.2vw, 2.5rem);
@@ -1267,6 +1278,8 @@ body {
 .prose img {
     display: block;
     max-width: 100%;
+    max-height: 620px;
+    width: auto;
     height: auto;
     margin: 1.8em auto;
     border-radius: 12px;

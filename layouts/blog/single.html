@@ -37,6 +37,12 @@
         <span data-i18n="backToBlog">Back to blog</span>
     </a>
 
+    {{- if .Params.unlisted }}
+    <div class="unlisted-banner reveal reveal-1" role="status">
+        {{ if eq $langCode "pt" }}Prévia não listada: visível apenas por link direto (fora do blog, RSS e buscadores).{{ else }}Unlisted preview: accessible by direct link only (hidden from the blog, RSS, and search engines).{{ end }}
+    </div>
+    {{- end }}
+
     <header class="article-header reveal reveal-1">
         <div class="post-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "format-date.html" (dict "date" .Date "lang" $langCode) }}</time>
@@ -59,10 +65,14 @@
         <p class="article-lead">{{ . }}</p>
         {{- end }}
 
-        {{- with .Params.tags }}
+        {{- with (.Params.tags | default .Params.previewTags) }}
         <div class="post-tags">
             {{- range . }}
+            {{- if $.Params.unlisted }}
+            <span class="tag-chip">#{{ . }}</span>
+            {{- else }}
             <a href="{{ printf "/tags/%s/" (. | urlize) }}" class="tag-chip tag-chip--link">#{{ . }}</a>
+            {{- end }}
             {{- end }}
         </div>
         {{- end }}

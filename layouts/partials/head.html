@@ -11,6 +11,9 @@
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
 <meta name="author" content="{{ .Site.Params.author }}">
+{{- if .Params.unlisted }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- $postLang := lower (.Params.lang | default "en") -}}
