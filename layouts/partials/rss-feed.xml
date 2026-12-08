@@ -27,6 +27,13 @@
     <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
     {{- end }}
     <atom:link href="{{ $selfURL }}" rel="self" type="application/rss+xml" />
+    <image>
+      <url>{{ "images/rss-icon.png" | absURL }}</url>
+      <title>{{ $feedTitle }}</title>
+      <link>{{ $page.Permalink }}</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
     {{- range $items }}
     <item>
       <title>{{ .Title }}</title>
